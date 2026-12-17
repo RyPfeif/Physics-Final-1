@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Row Lab</title>
+<meta name="claude:search" content="A mechanics practice quiz that mixes concept questions with equation problems. Students pick a unit or a row from 101 to 127, answer multiple choice questions, and type numeric answers to multi-step problems that get new numbers every time. Clean white page with graph-paper diagrams, an accuracy dial, streaks and hints. Also: physics quiz, kinematics, forces, circular motion, energy practice, concept quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f0,#14151a);--card:light-dark(#fff,#1d1f26);--ink:light-dark(#17181c,#ecebe6);--soft:light-dark(#62625e,#a9a8a2);--line:light-dark(#dedcd4,#353842);--blue:light-dark(#2340c4,#9db0ff);--tint:light-dark(#e9edff,#272e52);--paper:light-dark(#fbfcff,#191c25);--grid:light-dark(#e3e8f7,#262b3a);--force:light-dark(#c9410a,#ff9a66);--good:light-dark(#3c6e12,#a5d66f);--goodbg:light-dark(#ecf5df,#24311a);--bad:light-dark(#b3261e,#ff9c94);--badbg:light-dark(#fdecea,#3a1f1d);--hint:light-dark(#7a4a00,#f2c46d);--hintbg:light-dark(#fcf1da,#352a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 16px 48px;overflow-x:clip}
+main{max-width:740px;margin:0 auto}
+h1{font-size:28px;line-height:1.15;font-weight:600;margin:0 0 4px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top p{margin:0;color:var(--soft);font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:7px 13px;font-size:14px;color:var(--soft);min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--card);font-weight:500}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.topics button{display:block;text-align:left;padding:9px 12px 10px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:54px}
+.topics button:hover{border-color:var(--blue)}
+.topics button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);font-weight:500;color:var(--blue)}
+.topics span{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.topics small{font-size:13px;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.topics i{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:7px;overflow:hidden}
+.topics b{display:block;height:100%;background:var(--good);width:0;transition:width .4s}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rows{display:flex;gap:6px;flex-wrap:wrap}
+.rows button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
+.rows button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dash{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:14px}
+.dial{position:relative;width:70px;height:70px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:8;stroke:var(--line)}
+#ring{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset .5s,stroke .3s}
+.dial strong{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:20px}
+.stats div,.tapew{font-size:13px;color:var(--soft)}
+.stats strong{display:block;font-size:20px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats strong small{font-size:13px;color:var(--soft);font-weight:400}
+#tape{display:flex;gap:4px;margin-top:6px}
+#tape span{flex:1;height:9px;border-radius:2px;background:var(--line)}
+#tape .good{background:light-dark(#5d9a1f,#8cc152)}#tape .ok{background:light-dark(#e79a1c,#e0a13a)}#tape .miss{background:light-dark(#d8453c,#e8645b)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.q{font-size:18px;line-height:1.6;margin:0 0 18px;font-weight:450}
+.fig{margin:0 0 18px;border:1px solid var(--line);border-radius:10px;padding:10px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.fig svg{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+.fig p{margin:6px 0 0;text-align:center;font-size:14px;color:var(--soft)}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts.g{display:grid;grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:baseline;text-align:left;padding:12px 15px;border-radius:10px;border:1px solid var(--line);background:var(--card);line-height:1.5;width:100%}
+.opt>b{color:var(--soft);font-weight:500;flex:none}
+.opt>span{flex:1}
+.opt svg{display:block;width:100%}
+.g .opt{padding:8px 10px;gap:6px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--tint)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.part{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.part:first-child{border:0;padding:0;margin:0}
+.ask{margin:0 0 11px}.ask>b{color:var(--blue);font-weight:600;margin-right:4px}
+.ans{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ans input{width:150px;min-height:46px;padding:8px 13px;border-radius:9px;border:1.5px solid var(--soft);background:var(--paper);font-size:17px;font-variant-numeric:tabular-nums}
+.ans input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.ans em{font-style:normal;color:var(--soft);min-width:20px}
+.got{margin:0 0 8px;font-weight:500}.got.y{color:var(--good)}.got.x{color:var(--bad)}
+.fb{margin-top:13px;padding:12px 15px;border-radius:10px;font-size:15px;line-height:1.6}
+.fb.h{background:var(--hintbg);color:var(--hint)}.fb.y{background:var(--goodbg);color:var(--good)}.fb.x{background:var(--badbg);color:var(--bad)}
+.fb p{margin:0}.fb p+p{margin-top:6px}
+.steps{margin:0;padding:11px 15px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:16px;line-height:1.9;overflow-x:auto;list-style:none}
+.act{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.btn{padding:9px 18px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.btn:hover{border-color:var(--blue)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:var(--card);font-weight:500}
+details{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 20px}
+summary{cursor:pointer;padding:12px 0;font-weight:500}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 22px;margin:0 0 16px;padding:0;list-style:none;line-height:2}
+.eqs small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+footer{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:18px}
+footer button{border:0;background:none;text-decoration:underline;padding:6px 0;color:var(--soft)}
+footer p{margin:6px 0;max-width:60ch}
+/* math */
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-size:1.07em}
+.m sub,.m sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.25;margin:0 .15em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.rt>span{border-top:1px solid currentColor;padding:1px 2px 0 1px;margin-left:-1px}
+.rf{display:inline-flex;align-items:stretch;vertical-align:middle}.rf svg{width:.6em;flex:none;overflow:visible}.rf path{fill:none;stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}.rf>span{border-top:1px solid currentColor;padding:2px 2px 0 0}
+.un{white-space:nowrap}
+/* drawings */
+svg text{font:13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}svg .sb{font-size:10px}svg .tk{font-size:11px;fill:var(--soft);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}svg .lb{font-size:12px;font-style:italic}
+.bd{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bx{stroke:var(--ink);stroke-width:1.6;fill:var(--card)}
+.rp{stroke:var(--ink);stroke-width:1.6;fill:var(--tint);stroke-linejoin:round}.wt{fill:var(--tint)}
+.gd{stroke:var(--ink);stroke-width:2.4}.ht{stroke:var(--soft);stroke-width:1}
+.dm{stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4;fill:none}.cd{stroke:var(--blue);stroke-width:2;stroke-dasharray:6 4;fill:none}
+.cv{stroke:var(--blue);stroke-width:2.4;fill:none;stroke-linejoin:round}.cvh{fill:var(--blue)}
+.fc{stroke:var(--force);stroke-width:2.4}.fch{fill:var(--force)}.dt{fill:var(--ink)}
+.ax{stroke:var(--ink);stroke-width:1.5}.gl{stroke:var(--line);stroke-width:1}
+@media(max-width:640px){.topics{grid-template-columns:1fr 1fr}.dash{grid-template-columns:auto minmax(0,1fr);gap:12px 16px;padding:12px 14px}.tapew{grid-column:1/-1}.card{padding:18px 15px}.stats{gap:16px;justify-content:space-between}.q{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Physics Row Lab</h1><p>Concepts and equation solving for Rows 101 to 127</p></div>
+    <div class="seg" id="mode" role="group" aria-label="Question type"><button data-v="mix">Mixed</button><button data-v="c">Concepts</button><button data-v="p">Problems</button></div>
+  </div>
+  <div class="topics" id="topics" role="group" aria-label="Unit"></div>
+  <div class="bar">
+    <div class="rows" id="rows" role="group" aria-label="Row"></div>
+    <div class="seg" id="grav" role="group" aria-label="Value of g"><button data-v="9.8">g = 9.8</button><button data-v="10">g = 10</button></div>
+  </div>
+  <div class="dash">
+    <div class="dial"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32"/><circle id="ring" cx="40" cy="40" r="32"/></svg><strong id="acc">0%</strong></div>
+    <div class="stats"><div><strong><span id="sc">0</span><small> / <span id="st">0</span></small></strong>Correct</div><div><strong id="ss">0</strong>Streak</div><div><strong id="sb">0</strong>Best run</div></div>
+    <div class="tapew"><span id="mast"></span><div id="tape" aria-label="Last 12 answers"></div></div>
+  </div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <details id="eqd"><summary>Equations for this unit</summary><ul class="eqs" id="eqs"></ul></details>
+  <footer><p>Problem answers within 3% count, so rounding is fine. Yellow means you needed a hint or a second try. Progress is saved in this browser.</p><button id="reset">Reset my progress</button></footer>
+</main>
+<script>
+/* ---------- helpers ---------- */
+let g = 9.8;
+const D = Math.PI/180, sin = d=>Math.sin(d*D), cos = d=>Math.cos(d*D), tan = d=>Math.tan(d*D), PI = Math.PI, sq = Math.sqrt;
+const n = x => { if (Math.abs(x) < 1e-9) return '0';
+  const a = Math.abs(x); if (a >= 1e6 || a < 1e-3) { const e = Math.floor(Math.log10(a)+1e-12); return sgn((x/10**e).toPrecision(3)) + '×10^{' + e + '}'; }
+  const p = +x.toPrecision(3); return sgn(a >= 1000 ? p.toLocaleString('en-US') : x.toPrecision(3)); };
+const sgn = s => String(s).replace('-', '−');
+const UP = new Set('sin cos tan net max min top bottom and or so if total range before after hand up down spring friction gravity normal applied static kinetic boat current ground walker train string rel car you width new left number contact'.split(' '));
+/* tiny math typesetter:  [a|b] fraction, √{ } root, _ ^ sub/superscript, ~unit upright */
+function mth(s) {
+  let i = 0;
+  const grp = () => { if (s[i] === '{') { i++; const r = run('}'); i++; return r; } const c = s[i++]; return /[A-Za-zα-ω]/.test(c) ? `<i>${c}</i>` : c; };
+  const atom = () => {
+    const c = s[i];
+    if (c === '&') { const j = s.indexOf(';', i) + 1, r = s.slice(i, j); i = j; return r; }
+    if (c === '<') { i++; return '&lt;'; }
+    if (c === '[') { i++; const a = run('|'); i++; const b = run(']'); i++; return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+    if (c === '√') { i++; const r = grp(); return r.includes('class="fr"') ? `<span class="rf"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12 L2.5,10.5 L5.5,19 L10,.7"/></svg><span>${r}</span></span>` : `<span class="rt">√<span>${r}</span></span>`; }
+    if (c === '_') { i++; return `<sub>${grp()}</sub>`; }
+    if (c === '^') { i++; return `<sup>${grp()}</sup>`; }
+    if (c === '~') { i++; const m = /^[^\s,;)\]|}=+]*/.exec(s.slice(i))[0]; i += m.length; return `<span class="un">&nbsp;${m}</span>`; }
+    if (c === '-') { i++; return '−'; }
+    const w = /^[A-Za-zΑ-Ωα-ω]+/.exec(s.slice(i));
+    if (w) { i += w[0].length; return UP.has(w[0]) ? w[0] : `<i>${w[0]}</i>`; }
+    i++; return c;
+  };
+  const run = end => { let o = ''; while (i < s.length && s[i] !== end) o += atom(); return o; };
+  return `<span class="m">${run('\0')}</span>`;
+}
+const tx = s => String(s).replace(/\b([Aa]) (?=(?:8\d*|11|18)(?:\.\d+)? (?:N|kg|g|cm|m|J|Hz)\b)/g, '$1n ').replace(/\$([^$]+)\$/g, (_, m) => mth(m));
+
+/* ---------- drawing ---------- */
+const F = (w,h,s,alt) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${s}</svg>`;
+const L = (a,b,c,d,k='bd') => `<line class="${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const P = (d,k='bd') => `<path class="${k}" d="${d}"/>`;
+const O = (x,y,r,k='bd') => `<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`;
+const T = (x,y,t,a='middle',k='') => `<text class="${k}" x="${x}" y="${y}" text-anchor="${a}">${String(t).replace(/_(\w)/g,'<tspan class="sb" dy="3">$1</tspan><tspan dy="-3">&#8203;</tspan>')}</text>`;
+const V = (x1,y1,x2,y2,k='fc') => { const a = Math.atan2(y2-y1,x2-x1), q=(r,o)=>`${(x2-r*Math.cos(a+o)).toFixed(1)},${(y2-r*Math.sin(a+o)).toFixed(1)}`;
+  const bx=x2-7*Math.cos(a), by=y2-7*Math.sin(a);
+  return `<line class="${k}" x1="${x1}" y1="${y1}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/><polygon class="${k}h" points="${x2},${y2} ${q(10,.42)} ${q(10,-.42)}"/>`; };
+const B = (cx,cy,w,h,t,r=0) => `<rect class="bx" x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" ${r?`transform="rotate(${r} ${cx} ${cy})"`:''}/>` + T(cx,cy+4.5,t);
+const GR = (x1,x2,y) => { let s = L(x1,y,x2,y,'gd'); for (let x=x1+6;x<=x2;x+=12) s += L(x,y,x-6,y+6,'ht'); return s; };
+const CE = (x1,x2,y) => { let s = L(x1,y,x2,y,'gd'); for (let x=x1+6;x<=x2;x+=12) s += L(x,y,x+6,y-6,'ht'); return s; };
+/* line graph: pts or fn */
+function gph({pts,f,xr,yr,xt=[],yt=[],xl='t',yl='v',w=340,h=190,alt='graph',grid=true,dots=false}) {
+  const l=34,r=w-34,t=20,b=h-22, X=x=>l+(x-xr[0])/(xr[1]-xr[0])*(r-l), Y=y=>b-(y-yr[0])/(yr[1]-yr[0])*(b-t), y0=Y(Math.max(yr[0],Math.min(0,yr[1])));
+  let s=''; if (grid) { xt.forEach(v=>s+=L(X(v),t,X(v),b,'gl')); yt.forEach(v=>s+=L(l,Y(v),r,Y(v),'gl')); }
+  const ax0=X(Math.max(xr[0],0)); s += L(ax0,t-6,ax0,b,'ax')+L(l,y0,r+8,y0,'ax');
+  if (f) { pts=[]; for (let k=0;k<=40;k++){ const x=xr[0]+(xr[1]-xr[0])*k/40; pts.push([x,f(x)]); } }
+  s += `<polyline class="cv" points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;
+  if (dots) pts.forEach(p=>s+=O(X(p[0]),Y(p[1]),3,'dt'));
+  xt.forEach(v=>{ if(v) s+=T(X(v),y0+14,sgn(v),'middle','tk'); }); yt.forEach(v=>s+=T(l-6,Y(v)+4,sgn(v),'end','tk'));
+  s += T(r+12,y0-6,xl,xl.length>2?'end':'middle','lb')+T(ax0+5,t-7,yl,'start','lb');
+  return F(w,h,s,alt);
+}
+const mini = (f,yr,yl='v',xl='t',o={}) => gph({f:typeof f==='function'?f:null,pts:typeof f==='function'?null:f,xr:o.xr||[0,4],yr,xl,yl,w:200,h:120,grid:false,alt:o.alt||'graph option'});
+/* incline rising to the right with a block on it */
+function inc(th,o={}) {
+  const base=Math.min(270,125/tan(th)), x0=40,y0=165,x1=x0+base,y1=y0-base*tan(th), c=cos(th), s=sin(th), u=o.at||.55;
+  const px=x0+base*u, py=y0-base*u*tan(th), bx=px-17*s, by=py-17*c;
+  let z=P(`M${x0},${y0} L${x1},${y1.toFixed(1)} L${x1},${y0} Z`,'rp')+P(`M${x0+42},${y0} A42,42 0 0 0 ${x0+42*c},${(y0-42*s).toFixed(1)}`,'dm')+(th<16?T(x0+48,y0+16,th+'°'):T(x0+56+4*(th<25),y0-8,th+'°','start'));
+  z+=`<rect class="bx" x="${bx-21}" y="${by-16}" width="42" height="32" transform="rotate(${-th} ${bx} ${by})"/>`+T(bx,by+4.5,o.m||'m');
+  if (o.up) z+=V(bx+22*c,by-22*s,bx+68*c,by-68*s)+T(bx+74*c-4,by-70*s-6,o.up,'start');
+  if (o.len) z+=T(x0+base*.28-12,y0-base*.28*tan(th)-12,o.len,'end');
+  if (o.h) z+=T(x1+6,(y0+y1)/2,o.h,'start');
+  return F(360,185,z,`block on a ${th} degree incline`);
+}
+
+const AN = x => /^(8|11(?!\d)|18(?!\d))/.test(String(x)) ? 'An' : 'A';
+
+/* ---------- bank ---------- */
+const BANK = [];
+let TOPIC = 0;
+/* concept: first option listed is the right one, options get shuffled on screen */
+const C = (r,q,o,h,e,x={}) => BANK.push({t:TOPIC,r,k:'c',id:`c${r}-${BANK.filter(b=>b.r===r&&b.k==='c').length+1}`,q,o,h,e,...x});
+/* problem: gen(R) returns {q, fig, parts, p} with fresh numbers each time */
+const Q = (r,name,gen) => BANK.push({t:TOPIC,r,k:'p',id:`p${r}-${BANK.filter(b=>b.r===r&&b.k==='p').length+1}`,name,gen});
+const A = (ask,v,u,hint,steps,traps=[]) => ({ask,v,u,hint,steps,traps});
+function rng(seed) { const f=()=>{ seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  return {f, p:a=>a[Math.floor(f()*a.length)], r:(lo,hi,st=1)=>+(lo+st*Math.floor(f()*(Math.round((hi-lo)/st)+1))).toFixed(4)}; }
+TOPIC = 0; /* ---------------- 1D KINEMATICS: rows 101-104 ---------------- */
+C(101,'For any trip, how does the size of the displacement compare with the distance traveled?',
+ ['It can be equal or smaller, never larger','It is always equal','It can be larger if you turn around','It is always smaller'],
+ 'Displacement is the straight line from start to finish. Distance is every step you took.',
+ 'A straight line is the shortest way between two points. Go straight without turning back and the two match. Any turn makes distance bigger.');
+C(101,'A runner does exactly one lap of a circular track at steady speed. Which statement is true?',
+ ['Displacement is zero and velocity keeps changing','Displacement equals the circumference','Average speed is zero','Acceleration is zero because speed is steady'],
+ 'Where does the runner end up? And which way is the runner facing along the way?',
+ 'The runner finishes where they started, so displacement is zero. Direction changes the whole time, so velocity changes and there is an acceleration.');
+C(101,'When is average velocity guaranteed to match instantaneous velocity at every moment?',
+ ['When velocity is constant','When acceleration is constant','Whenever the object moves in a straight line','They always match'],
+ 'If the instantaneous value moves around, can one average describe all of it?',
+ 'Only a velocity that never changes equals its own average at every instant. With steady acceleration they match at just one moment, halfway through the time.');
+C(101,'Which statement about acceleration is <b>false</b>?',
+ ['It is the rate at which displacement changes','An object can accelerate at constant speed','It can be negative','Turning counts as accelerating'],
+ 'Three of these are true. What do you call the rate of change of displacement?',
+ 'The rate of change of displacement is velocity. Acceleration is the rate of change of velocity, in size or in direction.');
+C(101,'Carts A and B start from rest with the same acceleration. A accelerates for twice as long as B. A travels',
+ ['4 times as far','2 times as far','$√{2}$ times as far','the same distance'],
+ 'Starting from rest, $Δx = [1|2]at^2$. What happens when $t$ doubles?',
+ 'Distance from rest goes with time squared, so doubling the time gives $2^2 = 4$ times the distance.');
+C(101,'A car starts from rest and reaches speed $v$ after a distance $d$. It keeps the same acceleration. Its speed at $2d$ is',
+ ['$√{2} v$','$2v$','$4v$','$2√{2} v$'],
+ 'Time is not involved, so use $v^2 = v_0^2 + 2aΔx$.',
+ 'From rest $v^2 = 2aΔx$. Double the distance and $v^2$ doubles, so $v$ grows by $√{2}$.');
+C(101,'You know $v_0$, $v$, and $Δx$, and you want $a$. No time is given. Which equation does it in one step?',
+ ['$v^2 = v_0^2 + 2aΔx$','$v = v_0 + at$','$Δx = v_0t + [1|2]at^2$','$Δx = vt$'],
+ 'Pick the equation that has all three givens, has the unknown, and skips the thing you were never told.',
+ 'This is the only one of the four without time in it. Matching givens to equations like this is most of the work in kinematics.');
+Q(101,'Distance vs. displacement',R=>{ const [x,y]=R.p([[3,4],[4,3],[6,8],[8,6],[5,12]]), c=R.r(1,3), a=x+c, k=170/Math.max(a,y*1.25), X=90,Y=170,u=a*k,v=y*k;
+ const s=L(X,Y,X+u,Y,'cv')+L(X+u,Y,X+u,Y-v,'cv')+V(X+u,Y-v,X+u-c*k,Y-v,'cv')+O(X,Y,4,'dt')+T(X-8,Y+4,'start','end')+T(X+u/2,Y+17,a+' km')+T(X+u+8,Y-v/2+4,y+' km','start')+T(X+u-c*k/2,Y-v-9,c+' km');
+ const d=Math.hypot(x,y);
+ return {p:{a,y,c},q:'An object follows the path shown, from the dot to the arrowhead.',fig:F(360,195,s,'path made of three straight legs'),parts:[
+  A('What total distance does it travel?',a+y+c,'km','Distance just adds up every leg.',[`$d = ${a} + ${y} + ${c} = ${a+y+c}~km$`],[[d,'That is the displacement. Distance counts the whole path.']]),
+  A('What is the magnitude of the displacement?',d,'km','Find how far right and how far up it ended, then use the Pythagorean theorem.',['$Δr = √{Δx^2 + Δy^2}$',`$Δx = ${a} - ${c} = ${x}~km$ and $Δy = ${y}~km$`,`$Δr = √{${x}^2 + ${y}^2} = ${d}~km$`],[[a+y+c,'That is the distance. Displacement is the straight line from start to finish.']])]}; });
+Q(101,'Constant speed',R=>{ const v=R.r(1.1,1.9,.1), h=R.p([1.5,2,2.5,3]), d=v*h*3600;
+ return {p:{v,h},q:`A person walks at a constant ${v} m/s for ${h} hours.`,parts:[A('How far do they go?',d,'m','The speed is per second, so the time has to be in seconds.',['$Δx = vt$',`$t = ${h} × 3600 = ${n(h*3600)}~s$`,`$Δx = (${v})(${n(h*3600)}) = ${n(d)}~m$`],[[v*h,'You multiplied by hours. Convert the time to seconds first.'],[v*h*60,'You multiplied by minutes. Convert the time to seconds.']])]}; });
+Q(101,'Speeding up over a distance',R=>{ const a0=R.r(8,15), b=a0+R.r(8,15), d=R.r(150,400,25), a=(b*b-a0*a0)/2/d, t=2*d/(a0+b);
+ return {p:{a0,b,d},q:`A car speeds up uniformly from ${a0}.0 m/s to ${b}.0 m/s over a distance of ${d} m.`,parts:[
+  A('What is its acceleration?',a,'m/s²','You have two speeds and a distance but no time.',['$v^2 = v_0^2 + 2aΔx$','$a = [v^2 - v_0^2|2Δx]$',`$a = [${b}^2 - ${a0}^2|2(${d})] = ${n(a)}~m/s²$`],[[(b-a0)**2/2/d,'Square each speed first, then subtract.'],[(b*b-a0*a0)/d,'Check the 2 in $2aΔx$.']]),
+  A('How long does it take?',t,'s','Now you know the acceleration, so a velocity equation gets you time.',['$v = v_0 + at$','$t = [v - v_0|a]$',`$t = [${b} - ${a0}|${n(a)}] = ${n(t)}~s$`],[[d/b,'The car is not at its top speed the whole time.']])]}; });
+Q(101,'Braking to a stop',R=>{ const v=R.r(18,32), a=R.r(2.5,6,.5);
+ return {p:{v,a},q:`A car moving at ${v}.0 m/s slows uniformly to a stop with a deceleration of ${a.toFixed(2)} m/s².`,parts:[
+  A('What is the stopping distance?',v*v/2/a,'m','The final velocity is zero, and the acceleration points against the motion.',['$v^2 = v_0^2 + 2aΔx$','$Δx = [0 - v_0^2|2a]$',`$Δx = [-(${v})^2|2(-${a})] = ${n(v*v/2/a)}~m$`],[[v*v/a,'Check the 2 in $2aΔx$.']]),
+  A('How long does it take to stop?',v/a,'s','How many seconds does it take to lose all of that speed?',['$v = v_0 + at$',`$t = [0 - ${v}|-${a}] = ${n(v/a)}~s$`])]}; });
+Q(101,'From rest to speed',R=>{ const v=R.r(8,16), t=R.r(10,40,5);
+ return {p:{v,t},q:`A bicyclist accelerates uniformly from rest to ${v} m/s in ${t} s.`,parts:[
+  A('What is the acceleration?',v/t,'m/s²','Acceleration is change in velocity per second.',['$a = [v - v_0|t]$',`$a = [${v} - 0|${t}] = ${n(v/t)}~m/s²$`],[[t/v,'Upside down. It is velocity over time.']]),
+  A('How far does the bicyclist travel in that time?',v*t/2,'m','Starting from rest, the $v_0t$ term drops out.',['$Δx = v_0t + [1|2]at^2$',`$Δx = [1|2](${n(v/t)})(${t})^2 = ${n(v*t/2)}~m$`],[[v*t,'That assumes top speed the whole way. The average speed is half of it.']])]}; });
+Q(101,'Runway',R=>{ const a=R.r(3.5,6,.1), k=R.r(.8,1.8,.1), d=k*1000, v=sq(2*a*d);
+ return {p:{a,k},q:`An airplane starts from rest and accelerates at ${a} m/s² down a runway ${k} km long.`,parts:[
+  A('What is its speed at the end of the runway?',v,'m/s','Convert the runway to meters. No time is given.',['$v^2 = v_0^2 + 2aΔx$',`$v = √{2(${a})(${n(d)})} = ${n(v)}~m/s$`],[[sq(2*a*k),'The runway is in kilometers. Use meters.']]),
+  A('How long does it take to get there?',v/a,'s','You have the final speed now.',['$v = v_0 + at$',`$t = [${n(v)}|${a}] = ${n(v/a)}~s$`])]}; });
+Q(101,'First second clue',R=>{ const d=R.r(3,12), t=R.r(2,6);
+ return {p:{d,t},q:`An object starts from rest and accelerates uniformly. It covers ${d} m in the first second.`,parts:[
+  A('What is its acceleration?',2*d,'m/s²',"It starts from rest, so don't treat the distance in one second as the acceleration.",['$Δx = [1|2]at^2$',`$a = [2Δx|t^2] = [2(${d})|1^2] = ${2*d}~m/s²$`],[[d,'Remember the one half in $Δx = [1|2]at^2$.']]),
+  A(`What is its speed at t = ${t} s?`,2*d*t,'m/s','Use the acceleration you just found.',['$v = v_0 + at$',`$v = (${2*d})(${t}) = ${2*d*t}~m/s$`])]}; });
+Q(101,'Out and back',R=>{ const v=R.r(20,40,5), a=R.p([5,10]), T2=2*v/a, t=R.r(Math.ceil(v/a)+1,Math.ceil(T2)+2), x=v*t-a*t*t/2, w=v-a*t;
+ return {p:{v,a,t},q:`At t = 0 an object passes the origin moving at ${v} m/s in the +x direction. It has a constant acceleration of ${a} m/s² in the −x direction.`,parts:[
+  A(`What is its velocity at t = ${t}.0 s? Use a negative number for −x.`,w,'m/s','The acceleration is negative here because it points in the −x direction.',['$v = v_0 + at$',`$v = ${v} + (-${a})(${t}) = ${sgn(w)}~m/s$`]),
+  A(`What is its position at t = ${t}.0 s?`,x,'m','Keep the negative sign on the acceleration.',['$x = v_0t + [1|2]at^2$',`$x = (${v})(${t}) + [1|2](-${a})(${t})^2 = ${sgn(x)}~m$`],[[v*t+a*t*t/2,'The acceleration is negative, so that term subtracts.']])]}; });
+Q(101,'Three-stage trip',R=>{ const a=R.p([2,2.5,3]), d1=R.r(100,200,25), d2=R.r(300,600,50), b=R.p([2.5,3,4]), v=sq(2*a*d1), t1=v/a,t2=d2/v,t3=v/b;
+ return {p:{a,d1,d2,b},q:`A car starts from rest and accelerates at ${a.toFixed(2)} m/s² for ${d1} m. It then holds constant velocity for ${d2} m. Finally it brakes at ${b.toFixed(2)} m/s² to a complete stop.`,parts:[
+  A('What is its speed at the end of the first stage?',v,'m/s','First stage only: from rest, with $a$ and $Δx$ known.',['$v^2 = v_0^2 + 2aΔx$',`$v = √{2(${a})(${d1})} = ${n(v)}~m/s$`]),
+  A('How long does the first stage last?',t1,'s','From rest to the speed you just found.',['$v = v_0 + at$',`$t_1 = [${n(v)}|${a}] = ${n(t1)}~s$`]),
+  A('How long does the third stage last?',t3,'s','It starts at the cruising speed and ends at zero.',['$v = v_0 + at$',`$t_3 = [0 - ${n(v)}|-${b}] = ${n(t3)}~s$`]),
+  A('How long does the whole trip take?',t1+t2+t3,'s','You still need the constant velocity stage.',['$t = t_1 + [Δx_2|v] + t_3$',`$t_2 = [${d2}|${n(v)}] = ${n(t2)}~s$`,`$t = ${n(t1)} + ${n(t2)} + ${n(t3)} = ${n(t1+t2+t3)}~s$`],[[t1+t3,'You left out the constant velocity stage.']])]}; });
+
+C(102,'You throw a rock straight up. Ignoring air, what does its acceleration do during the flight?',
+ ['It stays the same the whole time','It shrinks to zero at the top, then grows','It points up on the way up and down on the way down','It is zero only at the top'],
+ 'What force acts on the rock once it leaves your hand? Does that force change?',
+ 'Gravity is the only force, and it never changes. The acceleration is $g$ downward going up, at the top, and coming down.');
+C(102,'At the very top of its flight, a ball thrown straight up has',
+ ['zero velocity and an acceleration of $g$ downward','zero velocity and zero acceleration','an acceleration that is switching direction','a small velocity and zero acceleration'],
+ 'If acceleration were zero at the top, the ball would just hang there.',
+ 'The velocity passes through zero for an instant, but gravity is still changing it. That is why the ball comes back down.');
+C(102,'From a rooftop you throw one ball up and another down, both at the same speed. Ignoring air, which is moving faster when it hits the ground?',
+ ['Neither, they hit at the same speed','The one thrown down','The one thrown up','The heavier one'],
+ 'How fast is the upward ball moving when it passes the rooftop again on the way down?',
+ 'The upward ball returns to roof height at its launch speed, now pointing down. From there its trip is identical to the other ball.');
+C(102,'On a planet where gravity is twice as strong, a dropped ball falls for the same time as one on Earth. It falls',
+ ['twice as far','four times as far','$√{2}$ times as far','the same distance'],
+ 'Look at where $g$ shows up in $Δy = [1|2]gt^2$.',
+ 'Distance is directly proportional to $g$. Double $g$ with the same time and you double the distance.');
+C(102,'A ball is dropped. During each full second of the fall, which quantity changes by the same amount?',
+ ['Its speed','The distance it falls','Its acceleration','Its height above the ground'],
+ 'What does a constant acceleration tell you about velocity each second?',
+ 'It gains about 10 m/s every second. The distance covered each second keeps growing because the ball keeps getting faster.');
+Q(102,'Thrown upward',R=>{ const v=R.r(25,55,5), t=R.r(Math.ceil(v/10)+1,Math.floor(v/5)-1), w=v-g*t;
+ return {p:{v,t},q:`An object is thrown straight up at ${v} m/s.`,parts:[A(`What is its velocity after ${t} s? Up is positive, down is negative.`,w,'m/s','With up as positive, gravity is negative.',['$v = v_0 - gt$',`$v = ${v} - (${g})(${t}) = ${n(w)}~m/s$`])]}; });
+Q(102,'Timed drop',R=>{ const t=R.r(1.5,4.5,.5); return {p:{t},q:`A ball is dropped and falls for ${t.toFixed(1)} s.`,parts:[
+  A('How far does it fall?',g*t*t/2,'m','Dropped means the initial velocity is zero.',['$Δy = [1|2]gt^2$',`$Δy = [1|2](${g})(${t})^2 = ${n(g*t*t/2)}~m$`],[[g*t*t,'You lost the one half.'],[g*t,'That is the final speed, not the distance.']]),
+  A('How fast is it moving at that moment?',g*t,'m/s','Speed builds by $g$ every second.',['$v = gt$',`$v = (${g})(${t}) = ${n(g*t)}~m/s$`])]}; });
+Q(102,'Dropped from a height',R=>{ const h=R.r(10,45); return {p:{h},q:`A ball is dropped from a height of ${h} m.`,parts:[
+  A('How long does it take to reach the ground?',sq(2*h/g),'s','Start from rest and solve $Δy = [1|2]gt^2$ for time.',['$h = [1|2]gt^2$','$t = √{[2h|g]}$',`$t = √{[2(${h})|${g}]} = ${n(sq(2*h/g))}~s$`],[[2*h/g,'Take the square root.'],[sq(h/g),'You lost the 2.']])]}; });
+Q(102,'Straight up and back',R=>{ const v=R.r(15,35); return {p:{v},q:`A ball is thrown straight up from the ground at ${v}.0 m/s.`,parts:[
+  A('What maximum height does it reach?',v*v/2/g,'m','The velocity is zero at the top.',['$v^2 = v_0^2 - 2gΔy$','$Δy = [v_0^2|2g]$',`$Δy = [${v}^2|2(${g})] = ${n(v*v/2/g)}~m$`]),
+  A('How long does it take to get there?',v/g,'s','How long does gravity need to remove all the upward speed?',['$v = v_0 - gt$',`$t = [${v}|${g}] = ${n(v/g)}~s$`]),
+  A('What is its velocity just before it returns to the ground? Down is negative.',-v,'m/s','The motion is symmetric. Think about speed and then direction.',['$v = -v_0$',`$v = -${v}~m/s$, same speed, opposite direction`]),
+  A('What is the total time in the air?',2*v/g,'s','Up and down take equal times.',['$t = [2v_0|g]$',`$t = [2(${v})|${g}] = ${n(2*v/g)}~s$`],[[v/g,'That is only the way up.']])]}; });
+Q(102,'Off the roof',R=>{ const h=R.r(12,35), v=R.r(6,15), w=sq(v*v+2*g*h); return {p:{h,v},q:`Two balls leave the top of a ${h}.0 m tall building. One is thrown straight up at ${v}.0 m/s, the other straight down at ${v}.0 m/s.`,parts:[
+  A('How fast is the ball that was thrown <b>upward</b> moving when it hits the ground?',w,'m/s','Work from launch to ground in one step. Only the change in height matters.',['$v^2 = v_0^2 + 2gh$',`$v = √{(${v})^2 + 2(${g})(${h})} = ${n(w)}~m/s$`],[[sq(2*g*h),'That ignores the launch speed.']]),
+  A('How fast is the ball that was thrown <b>downward</b> moving when it hits?',w,'m/s','What changes in the equation when the initial velocity flips sign?',['$v^2 = (-v_0)^2 + 2gh$',`$v = ${n(w)}~m/s$, the same, since squaring drops the sign`])]}; });
+Q(102,'Another planet',R=>{ const k=R.p([.4,.5,1.5,2,2.5]), t=R.r(2,5); return {p:{k,t},q:`On another planet the acceleration of gravity is ${k} times Earth's.`,parts:[
+  A(`How far does a dropped object fall in ${t}.0 s there?`,k*g*t*t/2,'m','Same free fall equation, different $g$.',[`$g_p = ${k}g = ${n(k*g)}~m/s²$`,`$Δy = [1|2](${n(k*g)})(${t})^2 = ${n(k*g*t*t/2)}~m$`],[[g*t*t/2,"That is Earth's answer."]])]}; });
+
+C(103,'How do you get velocity from a position-time graph?',['Find the slope','Find the area under the curve','Read the height','Find the slope, then double it'],
+ 'Velocity is change in position over change in time.','Rise over run on an x-t graph is $[Δx|Δt]$, which is velocity.');
+C(103,'What does the area between a velocity-time graph and the time axis give you?',['Displacement','Acceleration','Final velocity','Final position'],
+ 'Multiply the units on the axes.','(m/s)(s) = m, so area is displacement. Area below the axis counts as negative. You need the starting position to get a final position.');
+C(103,'What does the area under an acceleration-time graph tell you?',['The change in velocity','The displacement','The final velocity, no matter how it started','The average acceleration'],
+ 'Multiply m/s² by s.','Area is $aΔt = Δv$. Add the initial velocity to get the final velocity.');
+C(103,'Each graph shows velocity over the same 4 s. Which object ends up back where it started?',
+ [mini([[0,2],[2,2],[2,-2],[4,-2]],[-2.6,2.6]),mini([[0,1.3],[4,1.3]],[-2.6,2.6]),mini([[0,0],[4,2]],[-2.6,2.6]),mini([[0,-2],[4,-2]],[-2.6,2.6])],
+ 'Displacement is area, and area below the axis is negative.','Equal areas above and below the axis cancel, so the net displacement is zero.',{og:1});
+C(103,'Part of a position-time graph is a flat horizontal line above the axis. During that part the object is',['at rest','moving at constant velocity','slowing down','accelerating'],
+ 'What is the slope of a horizontal line?','Zero slope on an x-t graph means zero velocity. It is sitting still, away from the origin.');
+Q(103,'Distance from a v-t graph',R=>{ const a=R.r(1,3), b=a+R.r(2,4), t1=R.r(2,3), t2=t1+R.r(3,5), d=a*t1+(a+b)/2*(t2-t1);
+ return {p:{a,b,t1,t2},q:'An object moves according to this velocity-time graph.',fig:gph({pts:[[0,a],[t1,a],[t2,b]],xr:[0,t2+1],yr:[0,b+1],xt:[...Array(t2+1).keys()],yt:[...Array(b+1).keys()].slice(1),xl:'t (s)',yl:'v (m/s)'}),parts:[
+  A(`What distance does it travel from 0 to ${t2} s?`,d,'m','Split the area into a rectangle and a trapezoid.',['$Δx =$ area under the $v$-$t$ graph',`flat part: $(${a})(${t1}) = ${a*t1}~m$`,`sloped part: $[${a} + ${b}|2](${t2-t1}) = ${n((a+b)/2*(t2-t1))}~m$`,`total: $${n(d)}~m$`],[[b*t2,'The object is not at top speed the whole time.']]),
+  A(`What is its acceleration during the sloped part?`,(b-a)/(t2-t1),'m/s²','Acceleration is the slope of a v-t graph.',['$a = [Δv|Δt]$',`$a = [${b} - ${a}|${t2} - ${t1}] = ${n((b-a)/(t2-t1))}~m/s²$`])]}; });
+Q(103,'Reading an x-t graph',R=>{ const x0=R.p([-4,-3,-2]), s=R.p([.5,1]), x1=x0+6*s, k=R.p([1,1.5]), x2=x1-6*k;
+ return {p:{x0,s,k},q:'This graph shows an object\'s <b>position</b> over time. Right is positive.',fig:gph({pts:[[0,x0],[6,x1],[9,x1],[15,x2]],xr:[0,15],yr:[-10,5],xt:[3,6,9,12,15],yt:[-10,-5,5],xl:'t (s)',yl:'x (m)',h:220}).replace('</svg>','')+'</svg>',
+ note:`Key points: (0, ${sgn(x0)}), (6, ${sgn(x1)}), (9, ${sgn(x1)}), (15, ${sgn(x2)})`,parts:[
+  A('What is the velocity at t = 3 s?',s,'m/s','Velocity is the slope of this graph, not its height.',['$v = [Δx|Δt]$',`$v = [${sgn(x1)} - (${sgn(x0)})|6 - 0] = ${n(s)}~m/s$`]),
+  A('What is the position at t = 5 s?',x0+5*s,'m','Start from the initial position and move at the velocity you just found.',['$x = x_0 + vt$',`$x = ${sgn(x0)} + (${s})(5) = ${n(x0+5*s)}~m$`],[[5*s,'Include the starting position.']]),
+  A('What is the velocity at t = 8 s?',0,'m/s','Look at the slope there.',['$v = [Δx|Δt] = 0~m/s$, the line is flat'],[[x1,'That is the position. Use the slope.']]),
+  A('What is the velocity at t = 12 s? Include the sign.',-k,'m/s','Is the line rising or falling?',['$v = [Δx|Δt]$',`$v = [${sgn(x2)} - (${sgn(x1)})|15 - 9] = ${n(-k)}~m/s$`])]}; });
+Q(103,'Reading a v-t graph',R=>{ const v0=R.p([-4,-3,-2]), s=R.p([.5,1]), v1=v0+6*s, k=R.p([1,1.5]), v2=v1-6*k, X=R.r(2,8), x6=X+(v0+v1)/2*6, x9=x6+v1*3, x15=x9+(v1+v2)/2*6;
+ return {p:{v0,s,k,X},q:`This graph shows an object's <b>velocity</b> over time. At t = 0 it is ${X} m to the right of the origin. Right is positive.`,fig:gph({pts:[[0,v0],[6,v1],[9,v1],[15,v2]],xr:[0,15],yr:[-10,5],xt:[3,6,9,12,15],yt:[-10,-5,5],xl:'t (s)',yl:'v (m/s)',h:220}),
+ note:`Key points: (0, ${sgn(v0)}), (6, ${sgn(v1)}), (9, ${sgn(v1)}), (15, ${sgn(v2)})`,parts:[
+  A('What is the acceleration at t = 3 s?',s,'m/s²','Acceleration is the slope here.',['$a = [Δv|Δt]$',`$a = [${sgn(v1)} - (${sgn(v0)})|6] = ${n(s)}~m/s²$`]),
+  A('What is the position at t = 6 s?',x6,'m','Initial position plus the area. Area below the axis is negative.',['$x = x_0 + v_0t + [1|2]at^2$',`$x = ${X} + (${sgn(v0)})(6) + [1|2](${s})(6)^2 = ${n(x6)}~m$`],[[x6-X,'Add the starting position.']]),
+  A('What is the position at t = 9 s?',x9,'m','The velocity is constant from 6 s to 9 s.',['$x = x_6 + vΔt$',`$x = ${n(x6)} + (${sgn(v1)})(3) = ${n(x9)}~m$`]),
+  A('What is the acceleration at t = 12 s? Include the sign.',-k,'m/s²','Find the slope of the last segment.',['$a = [Δv|Δt]$',`$a = [${sgn(v2)} - (${sgn(v1)})|15 - 9] = ${n(-k)}~m/s²$`])]}; });
+
+C(104,'Which velocity-time graph shows <b>positive</b> velocity with <b>negative</b> acceleration the whole time?',
+ [mini([[0,2.2],[4,.5]],[-2.6,2.6]),mini([[0,-.5],[4,-2.2]],[-2.6,2.6]),mini([[0,.5],[4,2.2]],[-2.6,2.6]),mini([[0,-2.2],[4,-.5]],[-2.6,2.6])],
+ 'Positive velocity means the line is above the axis. Negative acceleration means it slopes down.','Above the axis and falling: moving in the positive direction while losing speed.',{og:1});
+C(104,'In which velocity-time graph is the object <b>slowing down</b> at a steady rate?',
+ [mini([[0,-2.2],[4,-.3]],[-2.6,2.6]),mini([[0,-.3],[4,-2.2]],[-2.6,2.6]),mini([[0,-1.5],[4,-1.5]],[-2.6,2.6]),mini(x=>.14*x*x,[-2.6,2.6])],
+ 'Slowing down means getting closer to zero velocity, from either side.','The line heads straight toward the axis, so the speed shrinks at a constant rate. The velocity being negative just means it moves in the negative direction.',{og:1});
+C(104,'Which <b>position</b>-time graph shows constant, nonzero acceleration?',
+ [mini(x=>.14*x*x,[-.4,2.6],'x'),mini([[0,0],[4,2.2]],[-.4,2.6],'x'),mini([[0,1.4],[4,1.4]],[-.4,2.6],'x'),mini([[0,2.2],[4,0]],[-.4,2.6],'x')],
+ 'The slope is velocity. Constant acceleration means the slope changes steadily.','$x = [1|2]at^2$ is a parabola. Straight lines have a fixed slope, so fixed velocity and zero acceleration.',{og:1});
+C(104,'A velocity-time line crosses the time axis. At that instant the object',['reverses direction','returns to its starting point','stops accelerating','reaches its top speed'],
+ 'The sign of the velocity is different on each side of the crossing.','Velocity goes from one sign to the other, so the direction flips. The slope there is not zero, so it is still accelerating.');
+C(104,'An object has negative velocity and positive acceleration. Right now it is',['slowing down','speeding up','moving in the positive direction','at rest'],
+ 'Compare the directions of velocity and acceleration.','When they point opposite ways, speed drops. When they point the same way, speed grows. The sign alone tells you nothing.');
+C(104,'Data for an object accelerating from rest curves upward on an $x$ vs. $t$ graph. What should you plot to get a straight line?',['$x$ vs. $t^2$','$x$ vs. $√{t}$','$x^2$ vs. $t$','$x$ vs. $[1|t]$'],
+ 'Compare $x = [1|2]at^2$ with $y = mx$.','Put $t^2$ on the horizontal axis and the parabola becomes a line through the origin with slope $[1|2]a$.');
+Q(104,'Straightening a parabola',R=>{ const m=R.r(1.5,6,.5), t=R.r(3,6); return {p:{m,t},q:`A cart accelerates from rest. You plot $x$ against $t^2$ and get a straight line with a slope of ${m.toFixed(1)} m/s².`,fig:gph({pts:[[0,0],[16,16*m]],xr:[0,18],yr:[0,18*m],xt:[4,8,12,16],yt:[4*m,8*m,12*m,16*m],xl:'t² (s²)',yl:'x (m)'}),parts:[
+  A('What is the acceleration?',2*m,'m/s²','Match the line to $x = [1|2]at^2$. What plays the part of the slope?',['slope $= [1|2]a$',`$a = 2(${m}) = ${n(2*m)}~m/s²$`],[[m,'The slope is half the acceleration.']]),
+  A(`How far has the cart gone at t = ${t} s?`,m*t*t,'m','The line is $x$ = slope × $t^2$.',['$x = [1|2]at^2$',`$x = (${m})(${t})^2 = ${n(m*t*t)}~m$`],[[m*t,'The horizontal axis is $t^2$, so square the time.']])]}; });
+Q(104,'A line that crosses zero',R=>{ const a=R.p([1,2,3,4]), tz=R.r(2,5), v0=a*tz, tf=tz+R.r(1,3), vf=v0-a*tf; return {p:{a,v0,tf},q:`An object moves along a straight line with the velocity shown.`,note:`It goes from ${v0} m/s at t = 0 to ${sgn(vf)} m/s at t = ${tf} s.`,
+ fig:gph({pts:[[0,v0],[tf,vf]],xr:[0,tf+.5],yr:[-v0,v0*1.1],xt:[...Array(tf+1).keys()],yt:[-v0,v0],xl:'t (s)',yl:'v (m/s)',h:200}),parts:[
+  A('What is its acceleration? Include the sign.',-a,'m/s²','Slope of the line.',['$a = [Δv|Δt]$',`$a = [${sgn(vf)} - ${v0}|${tf}] = ${sgn(-a)}~m/s²$`]),
+  A('At what time does it reverse direction?',tz,'s','Direction flips when the velocity passes through zero.',['$0 = v_0 + at$',`$t = [${v0}|${a}] = ${tz}~s$`]),
+  A(`What is its displacement from 0 to ${tf} s?`,(v0+vf)/2*tf,'m','Positive triangle plus negative triangle.',['$Δx = [v_0 + v|2]t$',`$Δx = [${v0} + (${sgn(vf)})|2](${tf}) = ${n((v0+vf)/2*tf)}~m$`],[[v0*tz/2+Math.abs(vf)*(tf-tz)/2,'That is the distance. Area below the axis counts as negative for displacement.']])]}; });
+
+TOPIC = 1; /* ---------------- 2D KINEMATICS: rows 105-108 ---------------- */
+C(105,'A box slides down a frictionless ramp tilted at angle $θ$. Its acceleration is',['$g sin θ$','$g cos θ$','$g$','$[g|sin θ]$'],
+ 'Try the extremes. What should happen at 0° and at 90°?','Only the part of gravity along the ramp speeds the box up. It is 0 when the ramp is flat and $g$ when the ramp is vertical.');
+C(105,'You aim a boat straight across a river. The current then gets faster. What happens to the time to cross?',['It stays the same','It gets longer','It gets shorter','It depends on the width of the river'],
+ 'Does the current push the boat toward the far bank at all?','Motion across and motion downstream are independent. A faster current only carries you farther downstream.');
+C(105,'You want to land <b>directly</b> across a river with a steady current. You should point the boat',['upstream at an angle','straight across','downstream at an angle','straight upstream'],
+ 'Something has to cancel the current.','Part of the boat\'s velocity has to point upstream to cancel the current. The rest carries you across.');
+C(105,'You drive at 25 m/s. A car in the next lane does 25 m/s the same way. Relative to you, that car',['is not moving','moves forward at 25 m/s','moves forward at 50 m/s','moves backward at 25 m/s'],
+ 'Subtract your velocity from theirs.','$25 - 25 = 0$. Relative velocity is their velocity minus yours.');
+C(105,'A boat goes upstream a set distance and then back. Compared with the same trip in still water, the river trip takes',['longer','the same time','less time','longer only if the current is faster than the boat'],
+ 'On which leg do you spend more time, the slow one or the fast one?','You spend more time fighting the current than riding it, so the gain never makes up for the loss.');
+Q(105,'Skier on a slope',R=>{ const th=R.p([15,20,25,30]), d=R.r(80,200,10), a=g*sin(th); return {p:{th,d},q:`A skier starts from rest on a frictionless ${th}° slope and travels ${d} m along it.`,fig:inc(th,{m:'',len:d+' m',at:.8}),parts:[
+  A("What is the skier's acceleration?",a,'m/s²','Only the part of gravity along the slope matters.',['$a = g sin θ$',`$a = (${g}) sin ${th}° = ${n(a)}~m/s²$`],[[g*cos(th),'That is the part of $g$ pressing into the slope. Use sine.']]),
+  A('How long does the run take?',sq(2*d/a),'s','From rest, with $a$ and $Δx$ known.',['$Δx = [1|2]at^2$','$t = √{[2Δx|a]}$',`$t = √{[2(${d})|${n(a)}]} = ${n(sq(2*d/a))}~s$`],[[sq(2*d/g),'Use the acceleration along the slope, not $g$.']]),
+  A("What is the skier's final speed?",sq(2*a*d),'m/s','Multiply or use the equation without time.',['$v^2 = 2aΔx$',`$v = √{2(${n(a)})(${d})} = ${n(sq(2*a*d))}~m/s$`],[[sq(2*g*d),'The skier drops less than the slope length. Use $a = g sin θ$.']])]}; });
+Q(105,'Coasting uphill',R=>{ const v=R.r(18,32), th=R.p([5,8,10,12,15]), a=g*sin(th), d=v*v/2/a; return {p:{v,th},q:`A car moving at ${v} m/s on level ground reaches a hill inclined at ${th}°. The driver takes a foot off the pedals and coasts up. Ignore friction.`,fig:inc(th,{m:'car',at:.3}),parts:[
+  A('How far up the hill, measured along the slope, does it go?',d,'m','It decelerates at $g sin θ$ until it stops.',['$v^2 = v_0^2 - 2(g sin θ)d$','$d = [v_0^2|2g sin θ]$',`$d = [${v}^2|2(${g}) sin ${th}°] = ${n(d)}~m$`],[[v*v/2/g,'That is the height. The question asks for distance along the slope.']]),
+  A('How high above the level road is it then?',d*sin(th),'m','The slope distance is the hypotenuse.',['$h = d sin θ$',`$h = (${n(d)}) sin ${th}° = ${n(d*sin(th))}~m$`],[[d*cos(th),'That is the horizontal distance.']])]}; });
+Q(105,'Relative velocity',R=>{ const u=R.r(20,32), a=u+R.r(4,12), b=R.r(15,30); return {p:{u,a,b},q:`You drive down the freeway at ${u} m/s.`,parts:[
+  A(`A car going your way at ${a} m/s passes you. How fast does it appear to move?`,a-u,'m/s','Compare its velocity with yours.',['$v_{rel} = v_{car} - v_{you}$',`$v_{rel} = ${a} - ${u} = ${a-u}~m/s$`],[[a+u,'You both move the same way, so subtract.']]),
+  A(`A car going the opposite way does ${b} m/s. How fast does it appear to approach?`,b+u,'m/s','Its velocity has the opposite sign.',['$v_{rel} = |v_{car} - v_{you}|$'.replace(/\|/g,'∣'),`$v_{rel} = ${b} + ${u} = ${b+u}~m/s$`],[[Math.abs(b-u),'You move toward each other, so the speeds add.']])]}; });
+Q(105,'Round trip on a river',R=>{ const b=R.r(8,15), c=R.r(2,5), d=R.r(10,40,5), t1=d/(b-c), t2=d/(b+c); return {p:{b,c,d},q:`A boat does ${b} km/h in still water. The river flows downstream at ${c} km/h. The boat travels to a town ${d} km upstream and comes back.`,parts:[
+  A('How long is the trip upstream?',t1,'h','Against the current, the boat is slower relative to the shore.',['$t = [d|v_{boat} - v_{current}]$',`$t = [${d}|${b} - ${c}] = ${n(t1)}~h$`],[[t2,'That is the trip downstream.']]),
+  A('How long is the whole round trip?',t1+t2,'h','Find the downstream time with the current helping.',['$t = t_{up} + [d|v_{boat} + v_{current}]$',`$t_{down} = [${d}|${b} + ${c}] = ${n(t2)}~h$`,`$t = ${n(t1)} + ${n(t2)} = ${n(t1+t2)}~h$`],[[2*d/b,'That ignores the current.']])]}; });
+const river=(w,b,c)=>F(360,190,`<rect class="wt" x="30" y="40" width="300" height="110"/>`+L(30,40,330,40,'gd')+L(30,150,330,150,'gd')+V(120,150,120,78)+T(112,110,b+' m/s','end')+V(190,95,250,95,'cv')+T(220,86,c+' m/s')+L(310,42,310,148,'dm')+T(304,100,w+' m','end')+T(40,170,'near shore','start','tk')+T(40,32,'far shore','start','tk'),'boat crossing a river');
+Q(105,'Straight across',R=>{ const b=R.r(3,7), c=R.r(1,4), w=R.r(80,240,20); return {p:{b,c,w},q:`A boat that does ${b} m/s in still water points directly across a river ${w} m wide. The current is ${c} m/s.`,fig:river(w,b,c),parts:[
+  A('How long does it take to cross?',w/b,'s','Which velocity points across the river?',['$t = [width|v_{boat}]$',`$t = [${w}|${b}] = ${n(w/b)}~s$`],[[w/Math.hypot(b,c),'The current does not help you cross. Use only the velocity pointing across.']]),
+  A('How far downstream does it land?',c*w/b,'m','The current carries the boat for the whole crossing.',['$Δx = v_{current}t$',`$Δx = (${c})(${n(w/b)}) = ${n(c*w/b)}~m$`])]}; });
+Q(105,'Aiming upstream',R=>{ const b=R.r(5,9), c=R.r(2,b-2), th=Math.acos(c/b)/D; return {p:{b,c},q:`A boat that does ${b} m/s in still water must land directly across a river with a ${c} m/s current.`,parts:[
+  A('At what angle from the <b>shore</b> should it point, in degrees?',th,'°','The upstream part of the boat\'s velocity has to equal the current.',['$v_{boat} cos θ = v_{current}$',`$θ = cos^{-1}([${c}|${b}]) = ${n(th)}°$`],[[90-th,'That is the angle from straight across. The question asks from the shore.'],[Math.atan(b/c)/D,'The boat\'s speed is the hypotenuse here, so use cosine.']])]}; });
+
+C(106,'Ignoring air, the path of every projectile is part of',['a parabola','a circle','a straight line','a hyperbola'],'Constant velocity one way, constant acceleration the other way.','$x$ grows with $t$ while $y$ depends on $t^2$. That makes $y$ a quadratic in $x$, a parabola.');
+C(106,'Which quantity stays constant while a projectile flies, ignoring air?',['Horizontal velocity','Vertical velocity','Speed','Overall velocity'],'Which direction does gravity not touch?','Gravity pulls straight down, so nothing changes the horizontal velocity.');
+C(106,'A projectile is on its way <b>up</b>. Its acceleration is',['$g$ downward','$g$ upward','zero','pointing along its path'],'What is the only force on it?','Gravity is the only force at every point of the flight, so the acceleration is always $g$ downward.');
+C(106,'The same cannon fires at the same speed and angle. Once the ball lands on a hill 50 m up, once in a valley 50 m down. Where does it hit <b>faster</b>?',['In the valley','On the hill','Same speed in both','It depends on the angle'],'Compare the vertical velocity after falling farther.','The horizontal velocity is the same in both cases. The valley shot falls farther, so its vertical speed is larger when it hits.');
+C(106,'To find where a projectile launched at an angle will be, what is the right first step?',['Split the initial velocity into horizontal and vertical components','Use the full launch speed in both directions','Use $g$ in the horizontal direction','Assume it is at maximum height'],'The two directions obey different equations.','Use $v_{0x} = v_0 cos θ$ and $v_{0y} = v_0 sin θ$, then treat each direction on its own. Time is what connects them.');
+const traj=(th,v,o={})=>{ const x0=48,y0=o.low?95:160, w=Math.min(262,(o.low?250:440)/tan(th)), hh=w*tan(th)/4, X=x=>x0+x*w; let s=GR(20,o.high||o.low?92:340,y0); const end=o.high?.82:o.low?1.12:1; let d=''; for(let i=0;i<=30;i++){const u=end*i/30; d+=(i?'L':'M')+X(u).toFixed(1)+','+(y0-4*hh*u*(1-u)).toFixed(1);}
+ const ye=y0-4*hh*end*(1-end); if(o.high||o.low) s+=GR(X(end)-24,352,ye)+(o.high?L(X(end)-24,ye,X(end)-24,y0,'dm'):''); const tx0=x0+52*cos(th),ty=y0-52*sin(th); s+=P(d,'cd')+V(x0,y0,tx0,ty)+T(tx0-9,ty-3,v+' m/s','end')+T(x0+27,y0-6,th+'°','start'); return F(360,190,s,'projectile path'); };
+Q(106,'Height at a given distance',R=>{ const th=37, v=R.p([40,45,50,55]), xm=v*v*sin(74)/g, x=R.r(Math.round(xm*.3/10)*10,Math.round(xm*.8/10)*10,10), vx=v*cos(th), vy=v*sin(th), t=x/vx, y=vy*t-g*t*t/2; return {p:{v,th,x},q:`A projectile is launched at ${v} m/s, ${th}° above the horizontal.`,fig:traj(th,v),parts:[
+  A(`How long does it take to travel ${x} m horizontally?`,t,'s','Horizontal motion has constant velocity.',['$x = v_0 cos θ · t$',`$t = [${x}|${v} cos ${th}°] = ${n(t)}~s$`],[[x/v,'Use only the horizontal component of the velocity.']]),
+  A('What is its altitude at that point?',y,'m','Use the same time in the vertical direction.',['$y = v_0 sin θ · t - [1|2]gt^2$',`$y = (${n(vy)})(${n(t)}) - [1|2](${g})(${n(t)})^2 = ${n(y)}~m$`],[[vy*t,'Gravity pulls it below that line. Subtract $[1|2]gt^2$.']])]}; });
+Q(106,'Known time in the air',R=>{ const v=R.p([30,35,40,45]), th=R.p([30,37,45]), vx=v*cos(th), vy=v*sin(th), t=R.p([1.5,2,2.5]), y=vy*t-g*t*t/2, w=vy-g*t; return {p:{v,th,t},q:`A projectile is launched at ${v} m/s, ${th}° above the horizontal. It is in the air for ${t.toFixed(1)} s before hitting a target.`,fig:traj(th,v,{high:1}),parts:[
+  A('How far does it travel horizontally?',vx*t,'m','No horizontal acceleration.',['$x = v_0 cos θ · t$',`$x = (${v} cos ${th}°)(${t}) = ${n(vx*t)}~m$`],[[v*t,'Use the horizontal component.'],[vy*t,'You used sine. Horizontal uses cosine here.']]),
+  A('How high above the launch point is the target?',y,'m','Vertical motion: initial velocity up, gravity down.',['$y = v_0 sin θ · t - [1|2]gt^2$',`$y = (${n(vy)})(${t}) - [1|2](${g})(${t})^2 = ${n(y)}~m$`],[[vy*t,'Subtract the $[1|2]gt^2$ drop.']]),
+  A('What is its speed when it hits?',Math.hypot(vx,w),'m/s','Find both velocity components, then combine them.',['$v = √{v_x^2 + v_y^2}$',`$v_x = ${n(vx)}~m/s$ and $v_y = ${n(vy)} - (${g})(${t}) = ${n(w)}~m/s$`,`$v = √{(${n(vx)})^2 + (${n(w)})^2} = ${n(Math.hypot(vx,w))}~m/s$`],[[Math.abs(w),'That is only the vertical part.']])]}; });
+Q(106,'Landing higher or lower',R=>{ const up=R.p([1,-1]), v=R.r(55,70,5), th=R.p([35,40,45]), h=R.r(20,40,5), y=up*h, vx=v*cos(th), vy=v*sin(th), t=(vy+sq(vy*vy-2*g*y))/g, vf=sq(v*v-2*g*y); return {p:{up,v,th,h},q:`A projectile is launched at ${v} m/s, ${th}° above the horizontal. On its way down it lands ${h} m <b>${up>0?'higher':'lower'}</b> than where it started.`,fig:traj(th,v,up>0?{high:1}:{low:1,k:60}),parts:[
+  A('What is the time of flight?',t,'s','Set up the vertical equation with $y$ equal to '+sgn(y)+' m and solve the quadratic. Take the later time.',['$y = v_0 sin θ · t - [1|2]gt^2$','$t = [v_{0y} + √{v_{0y}^2 - 2gy}|g]$',`$t = [${n(vy)} + √{(${n(vy)})^2 - 2(${g})(${sgn(y)})}|${g}] = ${n(t)}~s$`],[[2*vy/g,'That is the time back to launch height.'],[(vy-sq(Math.abs(vy*vy-2*g*y)))/g,'That root is not the landing. Take the other one.']]),
+  A('What is the range?',vx*t,'m','Use the time with the horizontal velocity.',['$x = v_0 cos θ · t$',`$x = (${n(vx)})(${n(t)}) = ${n(vx*t)}~m$`],[[v*t,'Use the horizontal component.']]),
+  A('What is the speed at landing?',vf,'m/s','The horizontal velocity never changed. Find $v_y$ and combine.',['$v = √{v_x^2 + v_y^2}$',`$v_y = ${n(vy)} - (${g})(${n(t)}) = ${n(vy-g*t)}~m/s$`,`$v = √{(${n(vx)})^2 + (${n(vy-g*t)})^2} = ${n(vf)}~m/s$`],[[v,'It only lands at launch speed if it lands at launch height.']])]}; });
+
+C(107,'At the same instant, one marble is dropped and another is launched horizontally from the same height. Ignoring air, which lands first?',['They land together','The dropped one','The launched one','It depends on the launch speed'],'What is the initial <b>vertical</b> velocity of each?','Both start with zero vertical velocity and fall with the same acceleration. Horizontal speed has no effect on falling.');
+C(107,'A ball thrown horizontally at 5 m/s and a bullet fired horizontally at 500 m/s leave the same high platform together. After 1 s they have each dropped',['about 5 m','ball 5 m, bullet almost nothing','about 10 m','bullet 5 m, ball 10 m'],'Use $[1|2]gt^2$. Is there a horizontal velocity in it?','$Δy = [1|2](10)(1)^2 = 5$ m for both. The bullet just covers far more ground while it drops.');
+C(107,'You throw a ball horizontally off a cliff, then throw again twice as fast. The second ball lands',['twice as far out, after the same time','twice as far out, after half the time','the same distance out, sooner','four times as far out, after the same time'],'What sets the fall time?','Height sets the time, so the time is the same. Same time at twice the horizontal speed is twice the distance.');
+C(107,'For a ball thrown horizontally from height $h$, which equation gives the fall time?',['$h = [1|2]gt^2$','$h = v_0t$','$x = [1|2]gt^2$','$h = v_0t + [1|2]gt^2$, with $v_0$ the throw speed'],'The throw speed is all horizontal.','The initial vertical velocity is zero, so the throw speed never goes in the vertical equation.');
+const cliff=(o)=>F(360,202,P('M20,40 H120 V165 H20 Z','rp')+GR(120,345,165)+P('M120,32 Q250,36 300,160','cd')+O(120,32,5,'dt')+V(126,32,176,32)+T(182,30,o.v||'','start')+T(112,108,o.h||'','end')+L(122,180,298,180,'dm')+T(210,196,o.x||''),'ball thrown horizontally off a building');
+Q(107,'How tall is the building?',R=>{ const v=R.r(4,15,.5), t=R.r(1.8,4,.1), x=Math.round(v*t), T1=x/v; return {p:{v,x},q:`A ball is thrown horizontally at ${v.toFixed(1)} m/s from the top of a building. It lands ${x} m from the base.`,fig:cliff({v:v+' m/s',h:'h = ?',x:x+' m'}),parts:[
+  A('How long is it in the air?',T1,'s','You know the horizontal distance and the horizontal velocity.',['$x = v_xt$',`$t = [${x}|${v}] = ${n(T1)}~s$`]),
+  A('How tall is the building?',g*T1*T1/2,'m','The ball starts with zero vertical velocity.',['$h = [1|2]gt^2$',`$h = [1|2](${g})(${n(T1)})^2 = ${n(g*T1*T1/2)}~m$`],[[v*T1+g*T1*T1/2,'The throw speed is horizontal. Leave it out of the vertical equation.']])]}; });
+Q(107,'How fast was it thrown?',R=>{ const h=R.r(15,60,5), x=R.r(20,70,5), t=sq(2*h/g); return {p:{h,x},q:`A ball is thrown horizontally from the top of a ${h} m tall building. It lands ${x} m from the base.`,fig:cliff({v:'v = ?',h:h+' m',x:x+' m'}),parts:[
+  A('How long is it in the air?',t,'s','Height alone sets the fall time.',['$h = [1|2]gt^2$',`$t = √{[2(${h})|${g}]} = ${n(t)}~s$`]),
+  A('How fast was it thrown?',x/t,'m/s','Horizontal velocity is constant.',['$v_x = [x|t]$',`$v_x = [${x}|${n(t)}] = ${n(x/t)}~m/s$`],[[sq(2*g*h),'That is the vertical speed at impact.']])]}; });
+Q(107,'Thrown below the horizontal',R=>{ const v=R.r(15,30,5), th=R.p([20,30,37]), x=R.r(30,60,5), vx=v*cos(th), vy=v*sin(th), t=x/vx, h=vy*t+g*t*t/2; return {p:{v,th,x},q:`A projectile is launched at ${v} m/s, ${th}° <b>below</b> the horizontal. It travels ${x} m horizontally before it hits the ground.`,fig:F(360,202,P('M20,30 H110 V165 H20 Z','rp')+GR(110,345,165)+P('M110,26 Q200,70 260,162','cd')+V(110,26,110+56*cos(th),26+56*sin(th))+L(112,26,200,26,'dm')+T(156,40,th+'°','start')+T(205,30,v+' m/s','start')+L(112,180,258,180,'dm')+T(185,196,x+' m'),'projectile thrown downward off a cliff'),parts:[
+  A('What is the time of flight?',t,'s','Start with the horizontal direction.',['$x = v_0 cos θ · t$',`$t = [${x}|${v} cos ${th}°] = ${n(t)}~s$`],[[x/v,'Use the horizontal component.']]),
+  A('How high is the launch point?',h,'m','The initial vertical velocity and gravity both point down, so they add.',['$h = v_0 sin θ · t + [1|2]gt^2$',`$h = (${n(vy)})(${n(t)}) + [1|2](${g})(${n(t)})^2 = ${n(h)}~m$`],[[g*t*t/2,'It also starts with a downward velocity.'],[Math.abs(g*t*t/2-vy*t),'Both terms point down, so add them.']])]}; });
+
+C(108,'A pickup moves at constant velocity. Someone in the bed tosses a ball straight up. Ignoring air, the ball lands',['back in the bed','behind the truck','in front of the truck','behind the truck, unless it goes very slowly'],'What is the ball\'s horizontal velocity when it leaves the hand?','The ball keeps the truck\'s horizontal velocity the whole time, so it stays right above the person.');
+C(108,'A ball launched at 60° has a certain range on level ground. At the same speed, which other angle gives the same range?',['30°','45°','15°','75°'],'Look for the pair that adds to 90°.','Complementary angles give equal ranges. 60° flies higher and longer, 30° flies flatter and faster.');
+C(108,'A rocket is launched at speed $v_0$ and angle $θ$. It hits a hill at height $h$. The <b>horizontal</b> part of its velocity at impact is',['$v_0 cos θ$','$v_0 cos θ - gt$','$v_0 sin θ - gt$','$√{v_0^2 - 2gh}$'],'What changes horizontal velocity in flight?','Nothing pushes sideways, so it is still $v_0 cos θ$. The last choice is the total speed at impact.');
+C(108,'What is the speed of a projectile at the top of its arc, if launched at $v_0$ and angle $θ$?',['$v_0 cos θ$','zero','$v_0 sin θ$','$v_0$'],'One component is zero up there. The other never changed.','Vertical velocity is zero, horizontal velocity is untouched. It would only be zero if you launched straight up.');
+C(108,'A projectile reaches a maximum height $h$. How long does it take to get there?',['$√{[2h|g]}$','$[2h|g]$','$√{2gh}$','$[2v_0 sin θ|g]$'],'Going up to $h$ takes as long as falling from $h$.','By symmetry it equals the fall time from $h$. The last choice is the full flight, up and down.');
+Q(108,'The whole flight',R=>{ const v=R.r(25,50), th=R.p([30,40,50,60,75]), vy=v*sin(th), vx=v*cos(th); return {p:{v,th},q:`A projectile is launched from level ground at ${v} m/s, ${th}° above the horizontal.`,fig:traj(th,v),parts:[
+  A('What maximum height does it reach?',vy*vy/2/g,'m','Use only the vertical component. It is zero at the top.',['$h = [(v_0 sin θ)^2|2g]$',`$h = [(${n(vy)})^2|2(${g})] = ${n(vy*vy/2/g)}~m$`],[[v*v/2/g,'Use the vertical component, not the full speed.']]),
+  A('How long does it take to reach the top?',vy/g,'s','How long until gravity uses up the vertical velocity?',['$t = [v_0 sin θ|g]$',`$t = [${n(vy)}|${g}] = ${n(vy/g)}~s$`]),
+  A('What is its speed at the top?',vx,'m/s','Vertical velocity is zero there. What is left?',['$v = v_0 cos θ$',`$v = ${v} cos ${th}° = ${n(vx)}~m/s$`],[[0,'It is still moving horizontally.']]),
+  A('What is the total time back to launch height?',2*vy/g,'s','Symmetric flight.',['$t = [2v_0 sin θ|g]$',`$t = 2(${n(vy/g)}) = ${n(2*vy/g)}~s$`],[[vy/g,'That is only the way up.']]),
+  A('What is its speed when it returns to launch height?',v,'m/s','Compare it with launch.',['$v = v_0$',`$v = ${v}~m/s$, by symmetry`])]}; });
+Q(108,'Maximum range',R=>{ const v=R.r(20,50,5), c=v*cos(45); return {p:{v},q:`A ball is thrown over level ground at ${v} m/s, at the angle that gives the greatest range.`,parts:[
+  A('What angle is that, in degrees?',45,'°','Angles on either side of it pair up to 90°.',['$θ = 45°$']),
+  A('What maximum altitude does it reach?',c*c/2/g,'m','Use the vertical component at that angle.',['$h = [(v_0 sin θ)^2|2g]$',`$h = [(${v} sin 45°)^2|2(${g})] = ${n(c*c/2/g)}~m$`]),
+  A('What is the range?',v*v/g,'m','Horizontal velocity times total time.',['$x = v_0 cos θ · [2v_0 sin θ|g]$',`$x = (${n(c)})(${n(2*c/g)}) = ${n(v*v/g)}~m$`],[[v*v/g/2,'Use the full flight time, not just the way up.']])]}; });
+TOPIC = 2; /* ---------------- LAWS OF MOTION: rows 110-113 ---------------- */
+C(110,'Which statement about mass is true?',['It measures inertia and is the same everywhere','It is the same thing as weight','It gets smaller where gravity is weaker','It is a force measured in newtons'],'What changes when you go to the Moon, and what does not?','Mass is how much matter there is, and it is what resists acceleration. Weight is the force of gravity on that mass.');
+C(110,'A puck on a string slides in a circle on frictionless ice, as seen from above. At point P the string breaks. Which path does it follow?',['Path B, straight along the tangent','Path A, straight away from the center','Path C, continuing to curve','It stops at P'],'With the string gone, is there any force left to turn it?','No net force means constant velocity: the same speed in whatever direction it was already moving, which is along the tangent.',
+ {fig:F(300,180,O(130,105,62,'dm')+L(130,105,130,43,'bd')+O(130,105,3,'dt')+O(130,43,6,'dt')+T(118,36,'P')+V(137,43,225,43,'cv')+T(236,48,'B')+V(131,36,131,6,'cv')+T(143,14,'A')+P('M138,45 Q196,56 203,112','cv')+T(214,112,'C')+V(60,80,72,62)+T(50,74,'motion','end','tk'),'top view of circular motion with three possible paths')});
+C(110,'A car cruises at 25 m/s on a frictionless road with no air. The driver takes a foot off the gas. The car',['keeps going 25 m/s until a net force acts','slows down gradually','keeps going 25 m/s briefly, then slows','speeds up a little from inertia'],'What does it take to change velocity?','Newton\'s 1st law: no net force, no change in velocity. Cars slow in real life because friction and air push back.');
+C(110,'The net force on a cart doubles and its mass is cut in half. Its acceleration is',['4 times as large','twice as large','unchanged','half as large'],'Use $a = [F|m]$ and change both.','Doubling the force doubles $a$. Halving the mass doubles it again. $2 × 2 = 4$.');
+C(110,'The mass of an object is suddenly quadrupled. What happens to its acceleration?',["You can't tell without knowing what happens to the force",'It becomes one fourth','It becomes one half','It stays the same'],'$a = [F|m]$ has two quantities on the right side.','It becomes one fourth only if the net force stays the same. In free fall, for example, the force grows with the mass and $a$ does not change.');
+C(110,'When you jump, you push down on Earth. Compared to the force Earth puts on you, the force you put on Earth is',['equal, but Earth barely accelerates because of its mass','much smaller, because you are small','zero, because Earth does not move','equal, and Earth accelerates as much as you do'],'Forces come in equal pairs. Accelerations do not.','Newton\'s 3rd law makes the forces equal. $a = [F|m]$ with Earth\'s enormous mass makes its acceleration too tiny to notice.');
+C(110,'Two teams in a tug of war each pull with 500 N and nobody moves. The tension in the rope is',['500 N','1000 N','0 N','250 N'],'Imagine one team is replaced by a tree.','A tree would pull back with 500 N too, and the rope could not tell. Tension is the pull at either end, not the sum.');
+C(110,'What pushes a rocket forward in space?',['The exhaust gas pushing back on the rocket','The exhaust pushing on the ground','The exhaust pushing on the air','Nothing, since there is no air to push on'],'Identify the force pair. Two objects are pushing on each other.','The rocket pushes gas backward, and the gas pushes the rocket forward with equal force. No air or ground needed.');
+C(110,'You need to get a rover moving along level ground on the Moon with the same acceleration as on Earth. Ignoring friction, the horizontal force you need is',['the same','one sixth as large','six times as large','zero'],'Does horizontal acceleration depend on mass or weight?','$F = ma$, and the mass has not changed. Weight only matters in the vertical direction here.');
+C(110,'A small car and a loaded truck collide. Compare the forces they put on each other.',['Equal in size, but the car accelerates more','The truck hits harder','The car feels no force from the truck if it was parked','Equal in size, so they accelerate equally'],'3rd law for the forces, then 2nd law for the accelerations.','The forces are a 3rd law pair, so they are equal. The car has less mass, so the same force changes its motion more.');
+C(110,'You run east, the same way Earth\'s surface turns. In principle, your push on the ground makes Earth\'s spin',['slow down, making the day longer','speed up, making the day shorter','slow down, making the day shorter','stay exactly the same'],'To run east, which way do your feet push the ground?','Your feet push west, against the spin. The effect is far too small to measure, but the direction is real.');
+Q(110,'Scaling the 2nd law',R=>{ const a=R.r(2,9), p=R.p([2,3,4,.5]), q=R.p([2,4,.5,3].filter(z=>z!==p)); return {p:{a,p,q},q:`A net force gives an object an acceleration of ${a}.0 m/s². Then the force is multiplied by ${p} and the mass is multiplied by ${q}.`,parts:[
+  A('What is the new acceleration?',a*p/q,'m/s²','Acceleration scales with force and inversely with mass.',['$a = [F|m]$',`$a_{new} = (${a})[${p}|${q}] = ${n(a*p/q)}~m/s²$`],[[a*p*q,'More mass means less acceleration. Divide by that factor.'],[a*q/p,'Upside down. Force is on top.']])]}; });
+Q(110,'Both sides of a pair',R=>{ const m=R.r(40,80,5), M=m+R.r(10,40,5), f=R.r(60,200,10); return {p:{m,M,f},q:`On frictionless ice, a ${m} kg skater pushes a ${M} kg skater with a force of ${f} N.`,parts:[
+  A(`What is the acceleration of the ${M} kg skater?`,f/M,'m/s²','Only one horizontal force acts on this skater.',['$a = [F|m]$',`$a = [${f}|${M}] = ${n(f/M)}~m/s²$`]),
+  A(`What force does the ${M} kg skater put on the ${m} kg skater?`,f,'N',"Newton's 3rd law.",['$F_{AB} = -F_{BA}$',`${f} N, in the opposite direction`]),
+  A(`What is the size of the ${m} kg skater's acceleration?`,f/m,'m/s²','Same force, different mass.',['$a = [F|m]$',`$a = [${f}|${m}] = ${n(f/m)}~m/s²$`])]}; });
+
+C(111,'The forces on an object are balanced. What do you know for sure?',['The net force is zero','The object is at rest','The object is moving','No forces act on it'],'Can something move with no net force?','Balanced forces mean zero acceleration. It could be sitting still or moving at constant velocity.');
+C(111,'An object starts at rest on a frictionless surface. A 5 N force pushes it in the +x direction. After 10 s, a second 5 N force pushes it in the −x direction as well. After that the object',['moves at constant velocity','slows down','stops right away','keeps accelerating, more slowly'],'Add up the forces after 10 s.','The net force becomes zero, so the acceleration becomes zero. It keeps the velocity it already had.');
+C(111,'A ball thrown up stops for an instant at its peak. Ignoring air, the net force on it there is',['equal to its weight','zero','equal to its mass','changing direction'],'Has gravity gone anywhere?','Gravity still pulls with the full weight. Zero velocity does not mean zero force.');
+C(111,'A rocket\'s engines give a constant thrust, yet its acceleration keeps growing. What is the main reason?',['It loses mass as it burns fuel','The engines have been on longer','Gravity disappears above the atmosphere','Its speed adds to the thrust'],'Look at $a = [F_{net}|m]$.','Same force, less and less mass. Weaker gravity and thinner air help a little, but fuel is most of the launch mass.');
+C(111,'A heavy rock and a light rock fall together when there is no air because',['the heavy one has more weight but also more inertia','gravity pulls on both with the same force','mass has nothing to do with gravity','both are weightless while falling'],'Write $a = [F|m]$ with $F = mg$.','The heavier rock is pulled harder, and it is harder to accelerate by exactly the same factor. The masses cancel, leaving $g$.');
+C(111,'Starting from rest, a force $F$ moves an object a distance $x$ in time $t$. A force $2F$ for the same time moves it',['$2x$','$4x$','$√{2} x$','$x$'],'First find what happens to $a$. Then use $x = [1|2]at^2$.','Double the force, double the acceleration. With the same time, distance is proportional to $a$.');
+C(111,'You pull a sled with a rope angled <b>up</b>. Compared with its weight, the normal force is',['smaller','equal','larger','zero'],'Which way does the vertical part of your pull point?','Part of your pull supports the sled, so the ground has less to hold up: $N = mg - F sin θ$.');
+const flat=(m,f,th=0,o={})=>F(320,130,GR(30,290,100)+B(130,80,62,38,m)+V(161,80,161+85*cos(th),80-85*sin(th))+(th?L(161,80,255,80,'dm')+T(205,75,th+'°','start'):'')+T(166+88*cos(th),(th?76:69)-88*sin(th),f,th?'start':'middle')+(o.fr?V(99,92,50,92,'cv')+T(45,88,'f','end'):''),'block pulled along a surface');
+Q(111,'Pulled up by a rope',R=>{ const m=R.r(5,20), a=R.r(1,4,.5); return {p:{m,a},q:`A rope accelerates ${AN(m).toLowerCase()} ${m} kg mass straight up at ${a.toFixed(1)} m/s².`,parts:[
+  A('What is the tension in the rope?',m*(g+a),'N','The rope has to hold the weight and also accelerate the mass.',['$T - mg = ma$','$T = m(g + a)$',`$T = ${m}(${g} + ${a}) = ${n(m*(g+a))}~N$`],[[m*g,'That would only hold it still.'],[m*a,'That is the net force. The rope also has to support the weight.'],[m*(g-a),'It accelerates up, so the tension is more than the weight.']])]}; });
+Q(111,'Stacked and hanging',R=>{ const a=R.r(5,20,5), b=R.r(15,40,5); return {p:{a,b},q:`Two masses hang at rest. One rope holds the top mass, and two identical ropes connect it to the bottom mass.`,fig:F(260,200,CE(80,180,18)+L(130,18,130,50)+T(138,38,'T_1','start')+B(130,70,66,40,a+' kg')+L(112,90,112,130)+L(148,90,148,130)+T(104,114,'T_2','end')+T(156,114,'T_3','start')+B(130,152,66,44,b+' kg'),'two masses hanging from ropes'),parts:[
+  A('What is $T_1$?',(a+b)*g,'N','What is the total weight below that rope?',['$T_1 = (m_1 + m_2)g$',`$T_1 = (${a} + ${b})(${g}) = ${n((a+b)*g)}~N$`],[[a*g,'It holds up both masses.']]),
+  A('What is $T_2$?',b*g/2,'N','Two matching ropes share the bottom mass.',['$T_2 = T_3 = [m_2g|2]$',`$T_2 = [(${b})(${g})|2] = ${n(b*g/2)}~N$`],[[b*g,'Two ropes share that weight.']])]}; });
+Q(111,'Horizontal pull, no friction',R=>{ const m=R.r(2,8), f=R.r(10,30), t=R.r(4,14); return {p:{m,f,t},q:`${AN(m)} ${m}.0 kg mass starts at rest and is pulled along a frictionless surface by a ${f} N horizontal force.`,fig:flat(m+' kg',f+' N'),parts:[
+  A('What is its acceleration?',f/m,'m/s²','One horizontal force, one mass.',['$a = [ΣF|m]$',`$a = [${f}|${m}] = ${n(f/m)}~m/s²$`]),
+  A(`How fast is it moving after ${t} s?`,f/m*t,'m/s','Constant acceleration from rest.',['$v = v_0 + at$',`$v = (${n(f/m)})(${t}) = ${n(f/m*t)}~m/s$`]),
+  A('What is the normal force?',m*g,'N','Nothing else acts vertically.',['$N = mg$',`$N = (${m})(${g}) = ${n(m*g)}~N$`]),
+  A('If there were friction instead, how strong would it have to be for constant velocity?',f,'N','Constant velocity means zero net force.',['$ΣF = F - f = 0$',`$f = ${f}~N$`])]}; });
+Q(111,'Three forces at once',R=>{ const F1=R.p([10,20,30]), k=F1/10, m=R.r(3,8), l=R.r(1,3)*k, w=(R.r(2,5))*k, X=F1*cos(53)-l, Y=F1*sin(53)-w, N=Math.hypot(X,Y); return {p:{F1,m,l,w},q:`Only the three forces shown act on this ${m}.0 kg mass.`,fig:F(320,190,B(150,105,64,38,m+' kg')+V(182,86,182+78*cos(53),86-78*sin(53))+T(234,30,F1+' N','start')+L(182,86,240,86,'dm')+T(206,80,'53°','start')+V(118,105,65,105)+T(60,109,l+' N','end')+V(150,124,150,172)+T(158,168,w+' N','start'),'block with three forces'),parts:[
+  A('What is the net horizontal force?',X,'N','Find the horizontal component of the angled force, then subtract.',['$ΣF_x = F cos θ - F_{left}$',`$ΣF_x = ${F1} cos 53° - ${l} = ${n(X)}~N$`],[[F1-l,'Only the horizontal component of the angled force counts.'],[F1*sin(53)-l,'Horizontal goes with cosine here.']]),
+  A('What is the net vertical force?',Y,'N','Same idea with sine.',['$ΣF_y = F sin θ - F_{down}$',`$ΣF_y = ${F1} sin 53° - ${w} = ${n(Y)}~N$`],[[F1*cos(53)-w,'Vertical goes with sine here.']]),
+  A('What is the magnitude of the net force?',N,'N','Combine two perpendicular components.',['$ΣF = √{ΣF_x^2 + ΣF_y^2}$',`$ΣF = √{(${n(X)})^2 + (${n(Y)})^2} = ${n(N)}~N$`],[[X+Y,"Perpendicular forces don't just add. Use the Pythagorean theorem."]]),
+  A('What is the acceleration?',N/m,'m/s²','2nd law with the net force.',['$a = [ΣF|m]$',`$a = [${n(N)}|${m}] = ${n(N/m)}~m/s²$`])]}; });
+Q(111,'Pulled at an angle, no friction',R=>{ const m=R.r(4,9), f=R.r(8,20,2), th=R.p([20,30,37]), t=R.r(3,8), a=f*cos(th)/m; return {p:{m,f,th,t},q:`${AN(m)} ${m}.0 kg mass starts at rest and is pulled along a frictionless surface by a ${f} N force at ${th}° above the horizontal.`,fig:flat(m+' kg',f+' N',th),parts:[
+  A('What is its acceleration?',a,'m/s²','Only the horizontal part of the pull accelerates it.',['$a = [F cos θ|m]$',`$a = [${f} cos ${th}°|${m}] = ${n(a)}~m/s²$`],[[f/m,'Use only the horizontal component.'],[f*sin(th)/m,'Sine gives the vertical part.']]),
+  A(`How far does it move in ${t}.0 s?`,a*t*t/2,'m','Constant acceleration from rest.',['$Δx = [1|2]at^2$',`$Δx = [1|2](${n(a)})(${t})^2 = ${n(a*t*t/2)}~m$`]),
+  A('What is the normal force?',m*g-f*sin(th),'N','The pull lifts a little. Balance the vertical forces.',['$N + F sin θ = mg$',`$N = (${m})(${g}) - ${f} sin ${th}° = ${n(m*g-f*sin(th))}~N$`],[[m*g,'The rope also pulls up a bit.'],[m*g+f*sin(th),'The rope pulls up, so it reduces the normal force.']]),
+  A('How strong would friction have to be for constant velocity?',f*cos(th),'N','Balance the horizontal forces.',['$f = F cos θ$',`$f = ${f} cos ${th}° = ${n(f*cos(th))}~N$`],[[f,'Only the horizontal component needs balancing.']])]}; });
+
+C(112,'A sign hangs at rest from two ropes at <b>different</b> angles. What must be true?',['The vertical parts of the two tensions add up to the weight','The two tensions add up to the weight','Each rope holds half the weight','The tensions are equal'],'Only the vertical components can hold it up.','The horizontal components cancel each other, and the vertical components together equal $mg$. The other choices only work in special cases.');
+C(112,'A picture hangs from two matching strings. You re-hang it so the strings are closer to <b>horizontal</b>. The tension in each string',['increases','decreases','stays the same','becomes exactly half the weight'],'Each string still has to supply the same vertical force.','Each one needs $T sin θ = [mg|2]$, with $θ$ measured from the ceiling. A smaller angle needs a larger $T$.');
+C(112,'A block rests on a ramp tilted at $θ$. The normal force on it is',['$mg cos θ$','$mg$','$mg sin θ$','$[mg|cos θ]$'],'What does it equal when the ramp is flat? When it is vertical?','The ramp only balances the part of gravity pressing into it. That is $mg$ at 0° and zero at 90°.');
+C(112,'Two blocks, 2 kg and 10 kg, slide from rest down the same frictionless ramp. Which reaches the bottom first?',['They tie','The 10 kg block','The 2 kg block','It depends on the angle'],'Work out $a$ from $mg sin θ = ma$.','Mass cancels, so both accelerate at $g sin θ$.');
+C(112,'A rope pulls a block up a frictionless ramp, with the rope parallel to the surface. For the block to accelerate <b>up</b>, the tension must be greater than',['$mg sin θ$','$mg$','$mg cos θ$','$mg + mg sin θ$'],'Which part of the weight is the rope fighting?','Along the ramp $T - mg sin θ = ma$. A ramp lets you use less force than lifting straight up.');
+Q(112,'Two matching ropes',R=>{ const [x,y,L0]=R.p([[3,4,5],[4,3,5],[5,12,13],[6,8,10]]), m=R.r(4,15), t=m*g/2*L0/y, k=90/y, dx=Math.min(x*k,120), Y=24+Math.min(90,y*120/x>90?90:y*120/x); return {p:{m,y,L0},q:`${AN(m)} ${m}.0 kg box hangs from the ceiling on two ropes, each ${L0}.0 m long. The top of the box is ${y}.0 m below the ceiling.`,fig:F(340,180,CE(30,310,24)+L(170-dx,24,170,Y)+L(170+dx,24,170,Y)+T(170-dx/2-12,(24+Y)/2+8,L0+' m','end')+T(170+dx/2+12,(24+Y)/2+8,L0+' m','start')+L(170,24,170,Y,'dm')+T(175,46,y+' m','start')+B(170,Y+20,62,40,m+' kg'),'box hanging from two equal ropes'),parts:[
+  A('What is the tension in each rope?',t,'N',`Each rope holds half the weight with its vertical component. Get the sine from the triangle: ${y} over ${L0}.`,['$2T sin θ = mg$',`$sin θ = [${y}|${L0}]$`,`$T = [(${m})(${g})|2(${y}/${L0})] = ${n(t)}~N$`],[[m*g/2,'Only the vertical component holds it up, so the tension is larger than half the weight.'],[t*2,'Two ropes share the load.']])]}; });
+Q(112,'Two different ropes',R=>{ const a=R.p([30,37,40,25]), b=90-a, m=R.r(10,40,5), W=m*g; const H=80, x0=170, l=H/tan(a), r=H/tan(b); const cx=170+(l-r)/2; return {p:{a,b,m},q:`${AN(m)} ${m} kg box hangs at rest from two strings. String 1 makes ${a}° with the ceiling and string 2 makes ${b}°.`,fig:F(340,180,CE(30,320,24)+L(cx-l,24,cx,24+H)+L(cx+r,24,cx,24+H)+T(cx-l+30,38,a+'°','start')+T(cx+r-12,42,b+'°','end')+T(cx-l/2-10,24+H/2+16,'1')+T(cx+r/2+14,24+H/2+10,'2')+B(cx,24+H+20,62,40,m+' kg'),'box hanging from two ropes at different angles'),parts:[
+  A('What is the tension in string 1?',W*cos(b)/sin(a+b),'N','Write one balance for horizontal and one for vertical, then substitute.',[`$T_1 cos ${a}° = T_2 cos ${b}°$ and $T_1 sin ${a}° + T_2 sin ${b}° = mg$`,`$T_1 = [mg cos ${b}°|sin(${a}° + ${b}°)]$`,`$T_1 = (${n(W)}) cos ${b}° = ${n(W*cos(b))}~N$`],[[W*cos(a),'That is string 2. The steeper string carries more.']]),
+  A('What is the tension in string 2?',W*cos(a)/sin(a+b),'N','Use the horizontal balance.',['$T_2 = [T_1 cos θ_1|cos θ_2]$',`$T_2 = [${n(W*cos(b))} cos ${a}°|cos ${b}°] = ${n(W*cos(a))}~N$`])]}; });
+Q(112,'Ceiling and wall',R=>{ const th=R.p([40,50,60,70]), W=R.r(40,150,10), H=86, r=H/tan(th); return {p:{th,W},q:`${AN(W)} ${W} N box hangs at rest. String 1 is horizontal and tied to a wall. String 2 goes up to the ceiling at ${th}° to it.`,fig:F(340,180,CE(60,320,24)+L(60,24,60,165,'gd')+L(60,110,150,110)+T(105,102,'1')+L(180,110,180+r,24)+T(188+r/2,78,'2','start')+T(180+r-14,41,th+'°','end')+B(165,122,64,36,W+' N'),'box tied to a wall and a ceiling'),parts:[
+  A('What is the tension in string 2?',W/sin(th),'N','String 2 is the only one that pulls up.',['$T_2 sin θ = W$',`$T_2 = [${W}|sin ${th}°] = ${n(W/sin(th))}~N$`],[[W*sin(th),'The tension is the hypotenuse, so divide.'],[W,'Only its vertical component equals the weight.']]),
+  A('What is the tension in string 1?',W/tan(th),'N','String 1 balances the horizontal part of string 2.',['$T_1 = T_2 cos θ$',`$T_1 = (${n(W/sin(th))}) cos ${th}° = ${n(W/tan(th))}~N$`])]}; });
+Q(112,'Sliding down, no friction',R=>{ const m=R.r(3,12), d=R.r(4,10,.5), th=R.p([25,30,37,45]), a=g*sin(th); return {p:{m,d,th},q:`${AN(m)} ${m}.0 kg object starts at rest and slides ${d.toFixed(1)} m down a frictionless ${th}° incline.`,fig:inc(th,{m:m+' kg',len:d+' m',at:.75}),parts:[
+  A('What is its acceleration?',a,'m/s²','Along the ramp the only force is $mg sin θ$.',['$mg sin θ = ma$',`$a = (${g}) sin ${th}° = ${n(a)}~m/s²$`],[[g*cos(th),'Use sine for the part along the ramp.']].filter(()=>th!==45)),
+  A('How fast is it moving at the bottom?',sq(2*a*d),'m/s','Constant acceleration from rest, no time given.',['$v^2 = 2aΔx$',`$v = √{2(${n(a)})(${d})} = ${n(sq(2*a*d))}~m/s$`],[[sq(2*g*d),'Use the acceleration along the ramp.']]),
+  A('What is the normal force?',m*g*cos(th),'N','Balance forces perpendicular to the ramp.',['$N = mg cos θ$',`$N = (${m})(${g}) cos ${th}° = ${n(m*g*cos(th))}~N$`],[[m*g,'On a ramp the normal force is less than the weight.']])]}; });
+Q(112,'Pulled up a ramp',R=>{ const m=R.r(3,8), th=R.p([25,30,37]), T0=Math.ceil(m*g*sin(th)/5)*5+R.r(5,25,5), a=(T0-m*g*sin(th))/m; return {p:{m,th,T0},q:`A rope parallel to a frictionless ${th}° incline pulls a ${m}.0 kg mass up with ${T0} N of tension.`,fig:inc(th,{m:m+' kg',up:T0+' N',at:.42}),parts:[
+  A('What is its acceleration?',a,'m/s²','Tension up the ramp, part of gravity down the ramp.',['$T - mg sin θ = ma$',`$a = [${T0} - (${m})(${g}) sin ${th}°|${m}] = ${n(a)}~m/s²$`],[[T0/m,'Gravity still pulls it back down the ramp.'],[(T0-m*g*cos(th))/m,'Use sine for the part along the ramp.']])]}; });
+
+C(113,'Which statement about weight is correct?',['It is the force of gravity on an object','It is the same on every planet','It is another word for mass','It has no direction'],'What units does it have?','Weight is $mg$, a force pointing toward the planet. Change $g$ and the weight changes while the mass stays put.');
+C(113,'Two objects are made of the same material, and each weighs 100 N where it sits. One is on Earth. The other is on a planet with stronger gravity. Which object is larger?',['The one on Earth','The one on the other planet','They are the same size','Not enough information'],'Use $m = [W|g]$ for each.','With stronger gravity it takes less mass to weigh 100 N. Same density, so the Earth object has more mass and more volume.');
+C(113,'You stand on a scale in an elevator moving <b>down</b> at constant velocity. The scale reads',['your normal weight','less than your weight','more than your weight','zero'],'What is your acceleration?','Constant velocity means zero net force, so $N = mg$. Direction of motion does not matter.');
+C(113,'An elevator is moving <b>up</b> and slowing to a stop. The scale under you reads',['less than your weight','more than your weight','exactly your weight','zero'],'Which way does the acceleration point when something going up slows down?','Moving up and slowing means the acceleration points down, so the floor pushes with less than $mg$.');
+C(113,'An elevator is moving <b>down</b> and slowing to a stop. You feel',['heavier than usual','lighter than usual','your usual weight','weightless'],'Slowing while moving down means the acceleration points which way?','The acceleration points up, so the floor has to push harder than $mg$.');
+C(113,'You stand in an elevator accelerating upward at $a$. The scale reads',['$m(g + a)$','$mg$','$m(g - a)$','$ma$'],'Write $ΣF = ma$ with up as positive: $N - mg = ma$.','The floor supports your weight and supplies the extra force for the acceleration.');
+Q(113,'Moon weight',R=>{ const W=R.r(1500,3000,50); return {p:{W},q:`An astronaut in a full space suit weighs ${W.toLocaleString('en-US')} N on Earth. Gravity on the Moon is 1/6 of gravity on Earth.`,parts:[
+  A('What is the total mass on the Moon?',W/g,'kg','Does mass depend on where you are?',['$m = [W|g]$',`$m = [${W}|${g}] = ${n(W/g)}~kg$, the same as on Earth`],[[W/g/6,'Mass does not change on the Moon.']]),
+  A('What is the total weight on the Moon?',W/6,'N','Weight scales with gravity.',['$W_M = m[g|6]$',`$W_M = [${W}|6] = ${n(W/6)}~N$`])]}; });
+Q(113,'Elevator scale',R=>{ const m=R.r(45,90,5), a=R.p([1,1.5,2,2.5]), S=R.p([['moving upward at a constant 2.0 m/s',0,'Constant velocity means zero acceleration.'],['moving upward and speeding up at',1,'The acceleration points up.'],['moving upward and slowing down at',-1,'Going up but slowing means the acceleration points down.'],['moving downward and speeding up at',-1,'The acceleration points down.'],['moving downward and slowing down at',1,'Going down but slowing means the acceleration points up.']]), N=m*(g+S[1]*a); return {p:{m,a,s:S[1]},q:`${AN(m)} ${m} kg person stands in an elevator that is <b>${S[0]}${S[1]?` ${a.toFixed(1)} m/s²`:''}</b>.`,parts:[
+  A("What is the person's apparent weight?",N,'N',S[2]+' Then use $N - mg = ma$.',['$N = m(g + a)$',S[1]?`$a = ${S[1]<0?'-':'+'}${a}~m/s²$ with up as positive`:'$a = 0$',`$N = ${m}(${g} ${S[1]<0?'-':'+'} ${S[1]?a:0}) = ${n(N)}~N$`],S[1]?[[m*(g-S[1]*a),'Check the direction of the acceleration, not the direction of motion.'],[m*g,'It is accelerating, so the reading is not just $mg$.'],[m*a,'That is only the net force.']]:[])]}; });
+Q(113,'Rocket launch',R=>{ const k=R.r(2.5,6,.5), m=R.r(60,95,5); return {p:{k,m},q:`During a vertical rocket launch, astronauts feel ${k.toFixed(1)} g's. That means the seat pushes up with ${k} times their normal weight.`,parts:[
+  A(`What is the apparent weight of ${AN(m).toLowerCase()} ${m} kg astronaut?`,k*m*g,'N','Apparent weight is the push from the seat.',['$N = kmg$'.replace('k',k+' '),`$N = (${k})(${m})(${g}) = ${n(k*m*g)}~N$`]),
+  A("What is the rocket's acceleration?",(k-1)*g,'m/s²','The seat pushes up and gravity pulls down. What is left?',['$N - mg = ma$',`$a = (${k} - 1)g = ${n((k-1)*g)}~m/s²$`],[[k*g,'One of those g\'s only cancels gravity.']])]}; });
+
+TOPIC = 3; /* ---------------- FORCE APPLICATIONS: rows 114-117 ---------------- */
+C(114,'Which of these changes the kinetic friction on a sliding box?',['Pressing down on the box','Turning the box onto a smaller face','Sliding it faster','Making the floor area larger'],'What appears in $f = μN$?','Friction depends on the surfaces ($μ$) and how hard they press together ($N$). In this model, contact area and speed do not matter.');
+C(114,'You can buy wide or narrow tires with the same coefficient of friction. Which stop a car in a shorter distance?',['Neither, they stop the same','The wide ones','The narrow ones','Wide on dry roads, narrow on wet roads'],'Is there an area in $f = μN$?','Friction is $μN$ no matter how wide the tire is. Only a better coefficient helps.');
+C(114,'You push a heavy box with a horizontal force $F$ and it does not budge. The friction force on the box is',['exactly $F$','$μ_smg$','zero','more than $F$'],'What is the net force on something that is not moving?','Static friction matches your push to keep the net force zero. $μ_smg$ is only its maximum.');
+C(114,'You pull a crate along the floor with a force $F$ at angle $θ$ above horizontal. It moves at <b>constant velocity</b>. Friction equals',['$F cos θ$','$μmg$','$F$','$F sin θ$'],'The horizontal forces have to balance.','Only the horizontal part of the pull fights friction. $μmg$ is wrong because the pull also lifts the crate a little.');
+C(114,'Same crate, same upward-angled pull, but now it is <b>accelerating</b>. Friction equals',['$μ(mg - F sin θ)$','$F cos θ$','$μmg$','$μ(mg + F sin θ)$'],'Friction is $μN$. What is the normal force here?','The vertical part of the pull supports some of the weight, so $N = mg - F sin θ$.');
+C(114,'A block slides down a ramp at <b>constant velocity</b>. The coefficient of kinetic friction is',['$tan θ$','$sin θ$','$cos θ$','$[1|tan θ]$'],'Set $mg sin θ$ equal to $μmg cos θ$.','The forces along the ramp balance, so $μ = [sin θ|cos θ] = tan θ$.');
+C(114,'A skydiver has just jumped and air resistance is building up. What happens to velocity and acceleration?',['Velocity grows, acceleration shrinks','Both grow','Velocity shrinks, acceleration grows','Velocity grows, acceleration stays $g$'],'The net force is weight minus air resistance.','She still speeds up, but the net force keeps shrinking, so she gains less speed each second.');
+C(114,'At terminal velocity, a falling object has',['constant velocity and zero net force','zero velocity','increasing velocity','no forces acting on it'],'Air resistance has grown to match something.','Air resistance equals the weight. The forces balance, so the velocity stops changing.');
+C(114,'Why does a car stop in a shorter distance when the tires do <b>not</b> skid?',['Static friction can be larger than kinetic friction','Kinetic friction is larger than static friction','Skidding makes the car lighter','Rolling tires touch more road'],'Is the part of a rolling tire touching the road sliding?','A rolling tire grips with static friction, and $μ_s > μ_k$. Skidding switches you to the weaker one.');
+Q(114,'Find the coefficient',R=>{ const m=R.r(5,20), f=R.r(Math.ceil(m*2),Math.floor(m*6)); return {p:{m,f},q:`${AN(m)} ${m} kg mass is pulled along the floor at constant velocity by a ${f} N horizontal force.`,fig:flat(m+' kg',f+' N'),parts:[
+  A('What is the coefficient of kinetic friction?',f/m/g,'','At constant velocity, friction equals the pull.',['$F = μmg$','$μ = [F|mg]$',`$μ = [${f}|(${m})(${g})] = ${n(f/m/g)}$`],[[f/m,'Divide by the weight, not the mass.']])]}; });
+Q(114,'Angled pull with friction',R=>{ const m=R.r(4,6), f=R.r(20,32,2), th=R.p([20,30,37]), k=R.p([.1,.15]), s=k+.1, N=m*g-f*sin(th), a=(f*cos(th)-k*N)/m; return {p:{m,f,th,k,s},q:`${AN(m)} ${m}.0 kg mass at rest is pulled by a ${f} N force at ${th}° above the horizontal. The coefficients of static and kinetic friction are ${s.toFixed(2)} and ${k.toFixed(2)}.`,fig:flat(m+' kg',f+' N',th,{fr:1}),parts:[
+  A('What is the normal force?',N,'N','The pull lifts a little.',['$N = mg - F sin θ$',`$N = (${m})(${g}) - ${f} sin ${th}° = ${n(N)}~N$`],[[m*g,'The rope holds up part of the weight.'],[m*g+f*sin(th),'The pull is upward, so subtract.']]),
+  A('What is the acceleration?',a,'m/s²','Check that it breaks free, then use kinetic friction.',['$F cos θ - μ_kN = ma$',`it moves, since $${n(f*cos(th))}~N$ beats the static maximum of $(${s.toFixed(2)})(${n(N)}) = ${n(s*N)}~N$`,`$a = [${n(f*cos(th))} - (${k})(${n(N)})|${m}] = ${n(a)}~m/s²$`],[[(f*cos(th)-k*m*g)/m,'The normal force is not $mg$ here.'],[(f*cos(th)-s*N)/m,'Once it moves, use the kinetic coefficient.'],[f*cos(th)/m,'You left out friction.']])]}; });
+Q(114,'Steepest ramp',R=>{ const s=R.r(.2,.8,.05), m=R.r(4,12); return {p:{s},q:`${AN(m)} ${m}.0 kg mass sits on an adjustable ramp. The coefficient of static friction is ${s.toFixed(2)} and the coefficient of kinetic friction is ${(s-.1).toFixed(2)}.`,parts:[
+  A('What is the steepest angle at which it stays at rest, in degrees?',Math.atan(s)/D,'°','At the limit, $mg sin θ$ equals the maximum static friction. Watch the mass cancel.',['$mg sin θ = μ_smg cos θ$','$tan θ = μ_s$',`$θ = tan^{-1}(${s.toFixed(2)}) = ${n(Math.atan(s)/D)}°$`],[[Math.atan(s-.1)/D,'It is at rest, so use the static coefficient.'],[Math.atan(s),'Your calculator is in radians.']])]}; });
+Q(114,'Stopping a car',R=>{ const v=R.r(15,32), s=R.p([.7,.75,.8,.9]), k=s-R.p([.2,.3]); return {p:{v,s,k},q:`A car traveling at ${v} m/s brakes on a level road. Between the tires and the road, the coefficients of static and kinetic friction are ${s.toFixed(2)} and ${k.toFixed(2)}.`,parts:[
+  A('What is the shortest stopping distance without skidding?',v*v/2/s/g,'m','Which coefficient applies when the tires keep rolling? Friction is the only horizontal force, so $a = μg$.',['$Δx = [v_0^2|2μ_sg]$',`$Δx = [${v}^2|2(${s.toFixed(2)})(${g})] = ${n(v*v/2/s/g)}~m$`],[[v*v/2/k/g,'That is the skidding distance. Rolling tires use static friction.']]),
+  A('What is the stopping distance if it skids?',v*v/2/k/g,'m','Now the tires are sliding.',['$Δx = [v_0^2|2μ_kg]$',`$Δx = [${v}^2|2(${k.toFixed(2)})(${g})] = ${n(v*v/2/k/g)}~m$`])]}; });
+
+C(115,'Blocks of 3 kg, 2 kg, and 1 kg are tied in a line and pulled from the 1 kg end across a frictionless floor. Which string has the <b>least</b> tension?',['The one pulling only the 3 kg block','The one between the 2 kg and 1 kg blocks','They are equal','The one you are pulling'],'How much mass does each string have to accelerate?','Every block has the same acceleration, so tension depends on the mass behind the string. The string you pull moves 6 kg, the next moves 5 kg, the last moves 3 kg.');
+C(115,'You push a heavy block that is touching a light block, and they speed up together. Compare the force each block puts on the other.',['Equal','The heavy one pushes harder','The light one pushes harder','It depends on the acceleration'],'These two forces are a pair.','They are a 3rd law pair, always equal and opposite. The blocks accelerate because of your push on the outside.');
+C(115,'A heavy and a light block touch on a frictionless floor. You can push with force $F$ on either end. When is the force <b>between</b> the blocks larger?',['When you push on the light block','When you push on the heavy block','It is the same either way','When they move faster'],'The contact force alone accelerates the block in front.','The acceleration is the same either way. With the heavy block in front, the contact force has to accelerate more mass.');
+C(115,'A 4 kg block sits on a 6 kg block on the floor. The force the floor puts on the bottom block equals the weight of',['both blocks','the bottom block only','the top block only','the bottom block minus the top block'],'What is the floor holding up?','The bottom block has gravity on it and also the top block pressing down. The floor balances both.');
+C(115,'To find the acceleration of several connected blocks, the quickest approach is to',['divide the net outside force by the total mass','add the accelerations of each block','divide the force by the first block\'s mass','find every tension first'],'Tensions inside the system come in equal and opposite pairs.','Treat the group as one object. Internal forces cancel. Then look at a single block to find a tension.');
+const row=(ms,f,push)=>{ const w=48,gap=push?0:30; let s=GR(20,340,110), x=push?110:40; const t=push?0:1; ms.forEach((m,i)=>{ s+=B(x+w/2,90,w,40,m+' kg'); if(!push&&i<ms.length-1) s+=L(x+w,90,x+w+gap,90); x+=w+gap; }); s+=push?V(50,90,108,90)+T(78,80,f+' N'):V(x-gap,90,x-gap+48,90)+T(x-gap+26,80,f+' N'); return F(360,130,s,'connected blocks on a floor'); };
+Q(115,'Train of blocks',R=>{ const m=[R.r(3,6),R.r(2,5),R.r(1,4)], M=m[0]+m[1]+m[2], f=R.r(12,48,6), a=f/M; return {p:{m,f},q:'Three blocks are connected by massless strings and pulled to the right along a frictionless surface.',fig:row(m,f),parts:[
+  A('What is the acceleration of the system?',a,'m/s²','Treat all three blocks as one object.',['$a = [F|m_1 + m_2 + m_3]$',`$a = [${f}|${M}] = ${n(a)}~m/s²$`],[[f/m[2],'The force has to accelerate all three blocks.']]),
+  A(`What is the tension between the ${m[1]} kg block in the middle and the ${m[2]} kg block on the right?`,(m[0]+m[1])*a,'N','What mass does that string pull along?',['$T = (m_1 + m_2)a$',`$T = (${m[0]} + ${m[1]})(${n(a)}) = ${n((m[0]+m[1])*a)}~N$`],[[m[1]*a,'It pulls the left block too.'],[f,'Some of the pull is used on the right block.'],[m[2]*a,'That is the net force on the right block.']]),
+  A(`What is the tension between the ${m[0]} kg block on the left and the middle block?`,m[0]*a,'N','That string only pulls one block.',['$T = m_1a$',`$T = (${m[0]})(${n(a)}) = ${n(m[0]*a)}~N$`])]}; });
+Q(115,'Two blocks in contact',R=>{ const M=R.r(5,12), m=R.r(2,M-1), f=R.r(18,60,6), a=f/(M+m); return {p:{M,m,f},q:`A ${f} N force pushes the ${M} kg block, which pushes the ${m} kg block. The floor is frictionless.`,fig:row([M,m],f,1),parts:[
+  A('What is the acceleration?',a,'m/s²','They move as one.',['$a = [F|m_1 + m_2]$',`$a = [${f}|${M+m}] = ${n(a)}~m/s²$`]),
+  A(`How hard does the ${M} kg block push the ${m} kg block?`,m*a,'N',`That push is the only horizontal force on the ${m} kg block.`,['$F_{contact} = m_2a$',`$F = (${m})(${n(a)}) = ${n(m*a)}~N$`],[[f,'Some of the push is used to accelerate the first block.'],[M*a,'That is the net force on the first block.']]),
+  A(`How hard does the ${m} kg block push back on the ${M} kg block?`,m*a,'N',"Newton's 3rd law.",['$F_{12} = -F_{21}$',`$F = ${n(m*a)}~N$, equal and opposite`],[[M*a,'A 3rd law pair has to be equal.']])]}; });
+Q(115,'Hanging chain of masses',R=>{ const a=R.r(2,8), b=R.r(3,10); return {p:{a,b},q:`${AN(a)} ${a}.0 kg mass hangs from the ceiling on a string. ${AN(b)} ${b}.0 kg mass hangs from it on a second string.`,fig:F(240,180,CE(70,170,18)+L(120,18,120,48)+B(120,66,60,36,a+' kg')+L(120,84,120,118)+B(120,138,60,40,b+' kg'),'two masses hanging in a chain'),parts:[
+  A('What is the tension in the lower string?',b*g,'N','It only holds what is below it.',['$T = m_2g$',`$T = (${b})(${g}) = ${n(b*g)}~N$`]),
+  A('What is the tension in the upper string?',(a+b)*g,'N','Count all the mass below it.',['$T = (m_1 + m_2)g$',`$T = (${a+b})(${g}) = ${n((a+b)*g)}~N$`],[[a*g,'It holds the lower mass too.']])]}; });
+Q(115,'Stack on the floor',R=>{ const a=R.r(2,7), b=R.r(4,12); return {p:{a,b},q:`${AN(a)} ${a}.0 kg block rests on top of a ${b}.0 kg block on the floor.`,fig:F(240,130,GR(40,200,112)+B(120,92,64,40,b+' kg')+B(120,55,52,34,a+' kg'),'stacked blocks'),parts:[
+  A('What is the force between the two blocks?',a*g,'N','Balance the forces on the top block.',['$N_1 = m_1g$',`$N_1 = (${a})(${g}) = ${n(a*g)}~N$`],[[b*g,'Look at the block being held up.']]),
+  A('What is the force between the bottom block and the floor?',(a+b)*g,'N','The bottom block has its own weight plus the push from above.',['$N_2 = (m_1 + m_2)g$',`$N_2 = (${a+b})(${g}) = ${n((a+b)*g)}~N$`],[[b*g,'Add the block on top.']])]}; });
+
+const table=(m,M,o={})=>F(340,180,L(30,80,235,80,'gd')+L(215,80,215,172,'gd')+B(130,60,58,38,m)+L(159,60,247,60)+O(247,72,12)+O(247,72,2,'dt')+L(259,72,259,112)+B(259,131,54,38,M)+(o.r?T(60,74,'rough','middle','tk'):T(62,74,'smooth','middle','tk')),'block on a table connected over a pulley to a hanging block');
+const atw=(m,M,o={})=>F(300,200,O(150,38,24)+O(150,38,2,'dt')+L(150,6,150,14)+(o.h?L(126,38,126,150)+B(126,168,42,32,m)+L(174,38,174,95)+B(174,112,44,36,M)+GR(60,260,185)+L(208,130,208,184,'dm')+T(214,162,o.h,'start'):L(126,38,126,105)+B(126,121,42,32,m)+L(174,38,174,125)+B(174,145,46,40,M)),'two masses hanging over a pulley');
+C(116,'Block $m$ sits on a frictionless table, tied over a massless pulley to a hanging block of mass $2m$. The acceleration is',['$[2|3]g$','$2g$','$[1|2]g$','$g$'],'Which weight drives the system, and how much mass has to move?','The only driving force is $2mg$, and it accelerates $3m$ in total.',{fig:table('m','2m')});
+C(116,'A hanging block pulls a cart along a frictionless table as it falls. The tension in the string is',['less than the hanging weight','equal to the hanging weight','more than the hanging weight','zero'],'The hanging block accelerates down. Which force on it wins?','If the tension equaled the weight, the hanging block would not accelerate.',{fig:table('cart','M')});
+C(116,'Friction keeps a block on a table at rest while a block of mass $m$ hangs from it over a pulley. The tension is',['$mg$','zero','less than $mg$','$μ_smg$'],'Look only at the hanging block. It is not moving.','At rest the net force on the hanging block is zero, so $T = mg$.',{fig:table('2m','m',{r:1})});
+C(116,'A block of mass $2m$ on a rough table is tied to a hanging block of mass $m$. What is the smallest $μ_s$ that keeps everything at rest?',['0.5','0.2','1.0','2.0'],'Friction has to match the hanging weight.','$μ_s(2m)g = mg$, so $μ_s = 0.5$.',{fig:table('2m','m',{r:1})});
+C(116,'Masses $m$ and $2m$ hang on opposite sides of a frictionless, massless pulley. The acceleration is',['$[1|3]g$','$[1|2]g$','$[2|3]g$','$g$'],'One weight pulls against the other. All the mass moves.','The net driving force is $2mg - mg = mg$, and it moves a total of $3m$.',{fig:atw('m','2m')});
+C(116,'Setup 1: a 10 kg block hangs over a pulley and pulls a cart. Setup 2: a hand pulls the same string with a steady force equal to that block\'s weight. Which cart accelerates more?',['Setup 2, with the hand','Setup 1, with the block','They are the same','It depends on the cart\'s mass'],'In setup 1, what else does the weight have to accelerate?','The hand delivers the full force as tension. The hanging block uses some of its weight to accelerate itself, so its string has less tension.');
+Q(116,'Table and pulley',R=>{ const m=R.r(2,8), M=R.r(1,6), a=M*g/(m+M); return {p:{m,M},q:`${AN(m)} ${m}.0 kg block on a frictionless table is tied over a massless, frictionless pulley to a hanging ${M}.0 kg block.`,fig:table(m+' kg',M+' kg'),parts:[
+  A('What is the acceleration of the system?',a,'m/s²','The hanging weight moves both masses.',['$m_2g = (m_1 + m_2)a$',`$a = [(${M})(${g})|${m} + ${M}] = ${n(a)}~m/s²$`],[[M*g/m,'The hanging block has to accelerate too. Divide by the total mass.']]),
+  A('What is the tension in the string?',m*a,'N','Tension is the only horizontal force on the block on the table.',['$T = m_1a$',`$T = (${m})(${n(a)}) = ${n(m*a)}~N$`],[[M*g,'Then the hanging block would not accelerate.'],[M*a,'That is the net force on the hanging block.']])]}; });
+Q(116,'Hold it still',R=>{ const m=R.r(4,12), M=R.r(1,Math.floor(m*.8)); return {p:{m,M},q:`${AN(m)} ${m}.0 kg block on a rough table is tied over a massless, frictionless pulley to a hanging ${M}.0 kg block. Nothing moves.`,fig:table(m+' kg',M+' kg',{r:1}),parts:[
+  A('What is the tension in the string?',M*g,'N','Balance forces on the hanging block.',['$T = m_2g$',`$T = (${M})(${g}) = ${n(M*g)}~N$`]),
+  A('What is the minimum coefficient of static friction?',M/m,'','Friction balances the tension.',['$μ_sm_1g = m_2g$',`$μ_s = [${M}|${m}] = ${n(M/m)}$`],[[m/M,'Upside down. The normal force comes from the block on the table.']])]}; });
+Q(116,'Two masses on a pulley',R=>{ const m=R.r(1,4), M=m+R.r(1,5), h=R.r(1,3,.5), a=(M-m)*g/(M+m), v=sq(2*a*h), H=h+v*v/2/g; return {p:{m,M,h},q:`Two masses hang over a massless, frictionless pulley. The ${m}.0 kg mass starts on the ground and the ${M}.0 kg mass starts ${h.toFixed(1)} m above it. They are released from rest.`,fig:atw(m+' kg',M+' kg',{h:h+' m'}),parts:[
+  A('What is the magnitude of the acceleration?',a,'m/s²','The difference in weights moves the total mass.',['$(m_2 - m_1)g = (m_1 + m_2)a$',`$a = [(${M} - ${m})(${g})|${M} + ${m}] = ${n(a)}~m/s²$`],[[(M-m)*g/M,'Divide by the total mass.']]),
+  A(`How fast is the ${m}.0 kg mass moving when the ${M}.0 kg mass hits the ground?`,v,'m/s',`Both move ${h.toFixed(1)} m with that acceleration.`,['$v^2 = 2aΔy$',`$v = √{2(${n(a)})(${h})} = ${n(v)}~m/s$`],[[sq(2*g*h),'It is not free fall. Use the acceleration you found.']]),
+  A(`How high above the ground does the ${m}.0 kg mass get? It never hits the pulley.`,H,'m','When the heavy mass lands, the string goes slack, but the light one is still moving up.',['$H = h + [v^2|2g]$',`$H = ${h} + [(${n(v)})^2|2(${g})] = ${n(H)}~m$`],[[h,'It keeps rising after the string goes slack.'],[v*v/2/g,'Add the height it already reached.']])]}; });
+
+const ip=(m,M,th,o={})=>{ const x0=40,y0=165,bs=170,x1=x0+bs,h=bs*tan(th),y1=y0-h,c=cos(th),s=sin(th),u=.5,px=x0+bs*u,py=y0-h*u,bx=px-15*s,by=py-15*c; return F(360,185,P(`M${x0},${y0} L${x1},${y1} L${x1},${y0} Z`,'rp')+T(x0+42,y0-7,typeof o.l==='string'?o.l:th+'°','start')+`<rect class="bx" x="${bx-19}" y="${by-14}" width="38" height="28" transform="rotate(${-th} ${bx} ${by})"/>`+T(bx,by+4.5,m)+L(bx+19*c,by-19*s,x1+6,y1-19)+O(x1+14,y1-8,12)+O(x1+14,y1-8,2,'dt')+L(x1+26,y1-8,x1+26,y1+36)+B(x1+26,y1+54,46,36,M)+(o.d?T(px-32,py-28,o.d,'end'):''),'block on an incline tied over a pulley to a hanging block'); };
+C(117,'Block $m$ sits on a rough incline, tied over a pulley to a hanging mass $M$. What is the <b>largest</b> $M$ that keeps it at rest?',['$m(sin θ + μ_s cos θ)$','$m(sin θ - μ_s cos θ)$','$m sin θ$','$m(cos θ + μ_s sin θ)$'],'With the largest $M$, the block is about to slide up. Which way does friction point?','Friction points down the ramp, helping gravity. So $Mg = mg sin θ + μ_smg cos θ$, and $g$ cancels.',{fig:ip('m','M',30,{l:'θ'})});
+C(117,'The same system is at rest. The tension in the string is',['$Mg$','$mg sin θ$','$μ_smg cos θ$','$(M - m)g$'],'Pick the object with the simplest force diagram.','Only two forces act on the hanging mass and it is at rest, so $T = Mg$.',{fig:ip('m','M',30,{l:'θ'})});
+C(117,'The string is cut and the block slides down the rough incline. Its acceleration is',['$g(sin θ - μ_k cos θ)$','$g sin θ$','$g(sin θ + μ_k cos θ)$','$g(sin θ - μ_s cos θ)$'],'It is sliding down now. Which way is friction, and which kind?','Gravity pulls it down the ramp, kinetic friction points up the ramp, and the mass cancels.',{fig:inc(30)});
+C(117,'A block on a rough incline is tied to a hanging mass that is just barely <b>too small</b> to hold it without friction. Friction on the block points',['up the incline','down the incline','straight up','nowhere, it is zero'],'Which way would the block slide if the ramp were perfectly smooth?','Without friction it would slide down, so static friction points up. Static friction opposes the slide that would happen.');
+Q(117,'Incline, pulley, then a drop',R=>{ const m=R.r(2,6), th=R.p([30,37]), s=R.p([.2,.25,.3]), k=s-.1, d=R.r(1.5,3,.5), h=R.r(1,2,.1), M=m*(sin(th)+s*cos(th)), a=g*(sin(th)-k*cos(th)), v=sq(2*a*d), t=sq(2*h/g); return {p:{m,th,s,k,d,h},q:`${AN(m)} ${m}.0 kg block is at rest on a ${th}° incline, ${d.toFixed(1)} m from the bottom, tied over a pulley to a hanging mass. The coefficients of friction are $μ_s$ = ${s.toFixed(2)} and $μ_k$ = ${k.toFixed(2)}.`,fig:ip(m+' kg','M',th,{d:d+' m'}),parts:[
+  A('What is the largest hanging mass that keeps the system at rest?',M,'kg','The block is about to slide up, so friction points down the incline.',['$M = m(sin θ + μ_s cos θ)$',`$M = ${m}(sin ${th}° + ${s.toFixed(2)} cos ${th}°) = ${n(M)}~kg$`],[[m*(sin(th)-s*cos(th)),'That is the smallest mass. At the largest, friction helps gravity.'],[m*sin(th),'Include friction.'],[m*(sin(th)+k*cos(th)),'Nothing is sliding, so use the static coefficient.']]),
+  A('What is the tension in the string then?',M*g,'N','The hanging mass is in balance.',['$T = Mg$',`$T = (${n(M)})(${g}) = ${n(M*g)}~N$`]),
+  A('The string is cut. How fast is the block moving at the bottom of the incline?',v,'m/s','Find the acceleration with kinetic friction first.',['$a = g(sin θ - μ_k cos θ)$',`$a = ${g}(sin ${th}° - ${k.toFixed(2)} cos ${th}°) = ${n(a)}~m/s²$`,`$v = √{2(${n(a)})(${d})} = ${n(v)}~m/s$`],[[sq(2*g*sin(th)*d),'You left out friction.']]),
+  A(`The block then slides across a frictionless ledge and falls ${h.toFixed(1)} m to the floor. How far from the edge does it land?`,v*t,'m','Horizontal launch. Height sets the time.',['$Δx = v√{[2h|g]}$',`$t = √{[2(${h})|${g}]} = ${n(t)}~s$`,`$Δx = (${n(v)})(${n(t)}) = ${n(v*t)}~m$`])]}; });
+Q(117,'Just barely holding',R=>{ const m=R.r(4,12), th=R.p([25,30,37,40]), s=R.p([.15,.2,.25,.3]); return {p:{m,th,s},q:`${AN(m)} ${m}.0 kg block is on a ${th}° incline with $μ_s$ = ${s.toFixed(2)}. It is tied over a frictionless pulley to a hanging mass $M$.`,fig:ip(m+' kg','M',th),parts:[
+  A('What is the <b>smallest</b> $M$ that keeps the block from sliding down?',m*(sin(th)-s*cos(th)),'kg','The block is about to slide down, so friction points up and helps $M$.',['$Mg + μ_smg cos θ = mg sin θ$','$M = m(sin θ - μ_s cos θ)$',`$M = ${m}(sin ${th}° - ${s} cos ${th}°) = ${n(m*(sin(th)-s*cos(th)))}~kg$`],[[m*(sin(th)+s*cos(th)),'That is the largest mass. Check the direction of friction.'],[m*sin(th),'Friction helps hold the block.']]),
+  A('What is the <b>largest</b> $M$ before the block slides up?',m*(sin(th)+s*cos(th)),'kg','Now friction points down the incline.',['$M = m(sin θ + μ_s cos θ)$',`$M = ${m}(sin ${th}° + ${s} cos ${th}°) = ${n(m*(sin(th)+s*cos(th)))}~kg$`])]}; });
+Q(117,'Sliding with friction',R=>{ const th=R.p([30,35,37,40]), k=R.p([.1,.15,.2,.25]), d=R.r(2,8), a=g*(sin(th)-k*cos(th)); return {p:{th,k,d},q:`A block is released from rest on a ${th}° incline and slides ${d}.0 m. The coefficient of kinetic friction is ${k.toFixed(2)}.`,fig:inc(th,{len:d+' m',at:.75}),parts:[
+  A('What is its acceleration?',a,'m/s²','Gravity along the ramp minus friction. The mass cancels.',['$a = g(sin θ - μ_k cos θ)$',`$a = ${g}(sin ${th}° - ${k} cos ${th}°) = ${n(a)}~m/s²$`],[[g*sin(th),'You left out friction.'],[g*(sin(th)-k),'The normal force is $mg cos θ$, not $mg$.'],[g*(sin(th)+k*cos(th)),'Friction opposes the slide, so subtract it.']]),
+  A('How fast is it moving at the end?',sq(2*a*d),'m/s','From rest, constant acceleration.',['$v^2 = 2aΔx$',`$v = √{2(${n(a)})(${d})} = ${n(sq(2*a*d))}~m/s$`])]}; });
+TOPIC = 4; /* ---------------- CIRCULAR MOTION AND TORQUE: rows 118-121 ---------------- */
+const vec=(vx,vy,ax,ay,al)=>F(200,130,O(92,66,42,'dm')+O(92,24,5,'dt')+(vx||vy?V(92+Math.sign(vx)*6,24+Math.sign(vy)*6,92+vx*48,24+vy*40,'cv')+T(92+vx*58,24+vy*44+4,'v'):'')+V(92+(ax?Math.sign(ax)*6:0),24+(ay?Math.sign(ay)*6:0),92+ax*48,24+ay*(ay>0?30:18))+T(ax?92+ax*60:106,ax?38:(ay>0?58:12),'a'),al);
+C(118,'A ball moves clockwise around a circle at constant speed. Which diagram shows its velocity and acceleration correctly at the top?',
+ [vec(1,0,0,1,'option'),vec(1,0,0,-1,'option'),vec(0,1,1,0,'option'),vec(1,0,-1,0,'option')],
+ 'Velocity is along the path. Acceleration points at the thing it is turning around.','Velocity is tangent to the circle and the acceleration points to the center, so the two are perpendicular.',{og:1});
+C(118,'In uniform circular motion, what points toward the center?',['Both the acceleration and the net force','The velocity','The net force only','Nothing, since the speed is constant'],'$ΣF = ma$ ties two of these together.','Net force and acceleration always point the same way. Here that is toward the center, which is what centripetal means.');
+C(118,'A tire rolls along a road without slipping. What is the velocity, relative to the road, of the bit of rubber touching the road at that instant?',['Zero','The speed of the car, forward','The speed of the car, backward','Twice the speed of the car'],'If it were not zero, what would the tire be doing?','Without slipping, the rubber is momentarily at rest on the road. That is why rolling tires use static friction.');
+C(118,'An object moves in a circle. Its speed doubles and the radius doubles. The centripetal force',['doubles','stays the same','becomes 4 times as large','is cut in half'],'$F_c = [mv^2|r]$. Change $v$ and $r$ together.','The $v^2$ gives a factor of 4 and the $r$ divides by 2, so the result is 2.');
+C(118,'Two bugs sit on a spinning turntable, one at the edge and one halfway out. Which has the larger centripetal acceleration?',['The one at the edge','The one halfway out','They are equal','Neither one accelerates'],'They have the same period. Write $a$ in terms of $T$ and $r$.','$a = [4π^2r|T^2]$. With the same period, twice the radius means twice the acceleration.');
+C(118,'A passenger slides into the right door as a car turns sharply left. What is really happening?',['The passenger keeps going straight until the door pushes them left','An outward force pushes the passenger into the door','The car\'s engine pushes the passenger right','Gravity tilts toward the door'],'Draw the real forces on the passenger. Who is pushing?','Inertia carries the passenger straight while the car turns. The door then supplies the inward, centripetal force. Nothing pushes outward.');
+Q(118,'Partial turn',R=>{ const v=R.r(8,20), r=R.r(15,60,5), f=R.p([[90,'a quarter of',.25],[180,'half of',.5]]), d=2*PI*r*f[2]; return {p:{v,r,f:f[2]},q:`A car moving at ${v} m/s makes a ${f[0]}° turn with a radius of ${r} m.`,parts:[
+  A('How long does the turn take?',d/v,'s',`How far does it drive? It covers ${f[1]} a full circle.`,[`$d = ${f[2]}(2πr)$`,`$t = [d|v] = [${n(d)}|${v}] = ${n(d/v)}~s$`],[[2*PI*r/v,'That is a full circle.'],[r/v,'The car follows the arc, not the radius.']]),
+  A('What is its centripetal acceleration?',v*v/r,'m/s²','Speed and radius are both given.',['$a_c = [v^2|r]$',`$a_c = [${v}^2|${r}] = ${n(v*v/r)}~m/s²$`],[[v/r,'Square the speed.']])]}; });
+Q(118,"How many g's?",R=>{ const v=R.r(100,300,20), r=R.r(1,4,.5); return {p:{v,r},q:`A pilot flies a horizontal circle of radius ${r.toFixed(1)} km at ${v} m/s.`,parts:[
+  A('What is the centripetal acceleration?',v*v/r/1000,'m/s²','Use meters.',['$a_c = [v^2|r]$',`$a_c = [${v}^2|${r*1000}] = ${n(v*v/r/1000)}~m/s²$`],[[v*v/r,'The radius is in kilometers.']]),
+  A("What is that in g's?",v*v/r/1000/g,"g's",'Compare it to $g$.',['number of $g$ $= [a_c|g]$',`$[${n(v*v/r/1000)}|${g}] = ${n(v*v/r/1000/g)}$`])]}; });
+Q(118,'Merry-go-round',R=>{ const m=R.r(18,40), r=R.r(2,6,.5), Tt=R.r(5,14), v=2*PI*r/Tt, a=v*v/r; return {p:{m,r,Tt},q:`${AN(m)} ${m} kg child rides a merry-go-round ${r.toFixed(1)} m from the center. One revolution takes ${Tt} s.`,parts:[
+  A('What is the frequency?',1/Tt,'Hz','Frequency and period are reciprocals.',['$f = [1|T]$',`$f = [1|${Tt}] = ${n(1/Tt)}~Hz$`],[[Tt,'That is the period.']]),
+  A('What is the tangential velocity?',v,'m/s','One circumference per period.',['$v = [2πr|T]$',`$v = [2π(${r})|${Tt}] = ${n(v)}~m/s$`],[[r/Tt,'Use the whole circumference, $2πr$.']]),
+  A("What is the child's acceleration?",a,'m/s²','Centripetal acceleration.',['$a_c = [v^2|r]$',`$a_c = [(${n(v)})^2|${r}] = ${n(a)}~m/s²$`]),
+  A('What is the net force on the child?',m*a,'N','2nd law.',['$F_c = ma_c$',`$F_c = (${m})(${n(a)}) = ${n(m*a)}~N$`])]}; });
+Q(118,'Mass on a string',R=>{ const m=R.r(1,4,.5), r=R.r(.8,2,.1), t=R.r(10,40,2), a=t/m, v=sq(a*r), Tt=2*PI*r/v; return {p:{m,r,t},q:`A ${m.toFixed(1)} kg mass on a ${r.toFixed(1)} m string swings in a horizontal circle on a frictionless surface. The tension is ${t} N.`,parts:[
+  A('What is its acceleration?',a,'m/s²','Tension is the only horizontal force.',['$T = ma_c$',`$a_c = [${t}|${m}] = ${n(a)}~m/s²$`]),
+  A('What is its tangential velocity?',v,'m/s','Rearrange the centripetal acceleration equation.',['$v = √{a_cr}$',`$v = √{(${n(a)})(${r})} = ${n(v)}~m/s$`],[[a*r,'Take the square root.']]),
+  A('What is the period?',Tt,'s','Distance around over speed.',['$T = [2πr|v]$',`$T = [2π(${r})|${n(v)}] = ${n(Tt)}~s$`]),
+  A('What is the frequency?',1/Tt,'Hz','Flip the period.',['$f = [1|T]$',`$f = [1|${n(Tt)}] = ${n(1/Tt)}~Hz$`])]}; });
+Q(118,'Centrifuge',R=>{ const m=R.r(1,5), f=R.r(50,150,10), r=R.r(5,15), R0=r/100, v=2*PI*R0*f, a=v*v/R0; return {p:{m,f,r},q:`A ${m}.0 g sample spins in a centrifuge at ${f} Hz with a radius of ${r} cm.`,parts:[
+  A('What is the period?',1/f,'s','Reciprocal of frequency.',['$T = [1|f]$',`$T = [1|${f}] = ${n(1/f)}~s$`]),
+  A('What is the tangential velocity?',v,'m/s','Use meters for the radius.',['$v = 2πrf$',`$v = 2π(${R0})(${f}) = ${n(v)}~m/s$`],[[v*100,'Convert centimeters to meters.']]),
+  A('What is the acceleration?',a,'m/s²','It will be huge.',['$a_c = [v^2|r]$',`$a_c = [(${n(v)})^2|${R0}] = ${n(a)}~m/s²$`]),
+  A('What force acts on the sample?',m/1000*a,'N','Use kilograms.',['$F_c = ma_c$',`$F_c = (${m/1000})(${n(a)}) = ${n(m/1000*a)}~N$`],[[m*a,'Convert grams to kilograms.']])]}; });
+
+C(119,'A roller coaster just barely makes it through the top of a loop of radius $r$. Its speed there is',['$√{rg}$','zero','$√{2rg}$','$rg$'],'At the slowest possible speed, how hard does the track push?','The track barely touches the car, so $N = 0$ and gravity alone is the centripetal force: $mg = [mv^2|r]$.');
+C(119,'At the top of a loop, riders feel weightless when',['gravity alone provides the centripetal force','their speed is zero','gravity stops acting on them','the seat pushes down with their full weight'],'Feeling weight means the seat is pushing on you.','When $v = √{rg}$, the seat does not have to push at all, so the normal force is zero. Gravity is still there.');
+C(119,'A car rounds a flat curve at steady speed. What provides the centripetal force?',['Static friction from the road','The engine','The normal force','The car\'s inertia'],'Which real force points sideways, toward the center?','Friction is the only horizontal force pointing in. It is static because the tires are not sliding.');
+C(119,'A ball on a string moves in a vertical circle. At the <b>bottom</b>, the tension is',['$mg + [mv^2|r]$','$[mv^2|r] - mg$','$[mv^2|r]$','$mg$'],'At the bottom, the center is above the ball. Write $ΣF$ toward the center.','$T - mg = [mv^2|r]$. The string holds the weight and also turns the ball.');
+C(119,'The same ball on a string at the <b>top</b> of the circle. Which equation is right?',['$T + mg = [mv^2|r]$','$T - mg = [mv^2|r]$','$mg - T = [mv^2|r]$','$T = [mv^2|r]$'],'Which way do tension and gravity each point at the top?','Both point down, toward the center, so they team up.');
+C(119,'You drive over the top of a round hill without leaving the road. The normal force on the car is',['less than its weight','equal to its weight','greater than its weight','zero at any speed'],'Which way is the center of the circle?','The center is below, so the net force has to point down: $mg - N = [mv^2|r]$.');
+C(119,'Why do curves need a larger radius for faster traffic when the tires and road stay the same?',['The needed force grows with $v^2$ but friction has a fixed maximum','Faster cars weigh more','Friction gets weaker as the speed goes up','A larger radius gives more friction'],'Set $μmg = [mv^2|r]$ and solve for $r$.','$r = [v^2|μg]$. Double the speed and you need four times the radius.');
+Q(119,'Flat curve',R=>{ const v=R.r(8,30), r=R.r(Math.ceil(v*v/9/5)*5+5,Math.ceil(v*v/9/5)*5+60,5); return {p:{v,r},q:`A car goes around a flat curve of radius ${r} m at a steady ${v} m/s.`,parts:[
+  A('What minimum coefficient of friction does it need?',v*v/r/g,'','Friction is the centripetal force. The mass cancels.',['$μmg = [mv^2|r]$','$μ = [v^2|rg]$',`$μ = [${v}^2|(${r})(${g})] = ${n(v*v/r/g)}$`],[[v*v/r,'Divide by $g$ too.']])]}; });
+Q(119,'Design a curve',R=>{ const v=R.r(20,40,2), u=R.p([.6,.7,.75,.8,.9]); return {p:{v,u},q:`The coefficient of friction between tires and road is ${u.toFixed(2)}. A flat curve has to handle cars going ${v} m/s.`,parts:[
+  A('What is the smallest radius that works?',v*v/u/g,'m','Set the maximum friction equal to the centripetal force.',['$r = [v^2|μg]$',`$r = [${v}^2|(${u})(${g})] = ${n(v*v/u/g)}~m$`],[[v*v/g,'Include the coefficient of friction.'],[v*v/u,'Include $g$.']])]}; });
+Q(119,"Don't slide off",R=>{ const r=R.r(2,6,.5), Tt=R.r(5,12), a=4*PI*PI*r/Tt/Tt; return {p:{r,Tt},q:`A child sits on a merry-go-round ${r.toFixed(1)} m from the center. One revolution takes ${Tt} s.`,parts:[
+  A('What is the centripetal acceleration?',a,'m/s²','Get the speed from the period, or go straight there.',['$a_c = [4π^2r|T^2]$',`$a_c = [4π^2(${r})|${Tt}^2] = ${n(a)}~m/s²$`]),
+  A('What coefficient of friction keeps the child from sliding?',a/g,'','Friction provides all of the centripetal force.',['$μmg = ma_c$',`$μ = [${n(a)}|${g}] = ${n(a/g)}$`],[[a,'Divide by $g$.']])]}; });
+Q(119,'Pulling out of a dive',R=>{ const m=R.r(55,90,5), v=R.r(200,400,50), r=R.r(2000,5000,500), a=v*v/r; return {p:{m,v,r},q:`${AN(m)} ${m} kg pilot pulls out of a dive at ${v} m/s along a vertical circle of radius ${r} m. Consider the lowest point.`,parts:[
+  A("What is the pilot's acceleration in g's?",a/g,"g's",'Find the centripetal acceleration and divide by $g$.',['$a_c = [v^2|r]$',`$a_c = [${v}^2|${r}] = ${n(a)}~m/s²$`,`$[${n(a)}|${g}] = ${n(a/g)}$ g's`],[[a,"That is in m/s². Divide by g."]]),
+  A("What is the pilot's apparent weight?",m*g+m*a,'N','The seat has to support the pilot and provide the upward centripetal force.',['$N - mg = [mv^2|r]$',`$N = (${m})(${g}) + (${m})(${n(a)}) = ${n(m*g+m*a)}~N$`],[[m*a,'The seat also supports the weight.'],[Math.abs(m*a-m*g),'At the bottom the two add.']])]}; });
+Q(119,'Roller coaster loop',R=>{ const r=R.r(6,20); return {p:{r},q:`A roller coaster has a circular loop of radius ${r} m.`,parts:[
+  A('What is the minimum speed at the top to stay on the track?',sq(r*g),'m/s','At the minimum, the normal force is zero.',['$mg = [mv^2|r]$','$v = √{rg}$',`$v = √{(${r})(${g})} = ${n(sq(r*g))}~m/s$`],[[sq(2*r*g),'No factor of 2 here. Set $mg$ equal to $[mv^2|r]$.'],[r*g,'Take the square root.']]),
+  A('At what speed at the top do riders feel weightless?',sq(r*g),'m/s','Weightless means the seat does not push.',['$N = 0$',`$v = √{rg} = ${n(sq(r*g))}~m/s$, the same condition`])]}; });
+Q(119,'Vertical circle',R=>{ const m=R.r(.2,.6,.1), r=R.r(1,2,.5), h=R.r(1,2.5,.5), vt=R.r(Math.ceil(sq(r*g))+1,Math.ceil(sq(r*g))+4), vb=+sq(vt*vt+4*g*r).toFixed(1), Tt=m*vt*vt/r-m*g, Tb=m*vb*vb/r+m*g, H=h+2*r, t=sq(2*H/g); return {p:{m,r,h,vt,vb},q:`A ${m.toFixed(2)} kg ball on a string swings in a vertical circle of radius ${r.toFixed(1)} m. The bottom of the circle is ${h.toFixed(1)} m above the ground. The ball moves at ${vt.toFixed(1)} m/s at the top and ${vb.toFixed(1)} m/s at the bottom.`,fig:F(300,200,O(150,82,58,'dm')+L(150,82,191,41)+T(163,60,'r')+O(191,41,6,'dt')+P('M172,16 A70,70 0 0 1 217,62','cd')+V(214,52,219,66,'cv')+GR(70,230,184)+L(150,142,150,183,'dm')+T(157,168,'h','start'),'ball swinging in a vertical circle'),parts:[
+  A('What is the tension at the top?',Tt,'N','At the top, tension and gravity both point toward the center.',['$T + mg = [mv^2|r]$',`$T = [(${m})(${vt})^2|${r}] - (${m})(${g}) = ${n(Tt)}~N$`],[[m*vt*vt/r,'Gravity supplies part of that force.'],[Tt+2*m*g,'That sign is for the bottom.']]),
+  A('What is the tension at the bottom?',Tb,'N','At the bottom, gravity points away from the center.',['$T - mg = [mv^2|r]$',`$T = [(${m})(${vb})^2|${r}] + (${m})(${g}) = ${n(Tb)}~N$`],[[m*vb*vb/r,'The string also holds up the weight.'],[Tb-2*m*g,'That sign is for the top.']]),
+  A('If the string breaks at the <b>top</b>, how far does the ball travel horizontally before landing?',vt*t,'m','It becomes a horizontal launch. How high is the top above the ground?',['$Δx = v√{[2H|g]}$',`$H = ${h} + 2(${r}) = ${H}~m$, so $t = √{[2(${H})|${g}]} = ${n(t)}~s$`,`$Δx = (${vt})(${n(t)}) = ${n(vt*t)}~m$`],[[vt*sq(2*h/g),'The top is a full diameter above the bottom.'],[vt*sq(2*(h+r)/g),'The top is $h + 2r$ above the ground.']])]}; });
+
+const cone=(th,o={})=>{ const x=150,y=18,l=118,ex=x-l*sin(th),ey=y+l*cos(th); return F(300,190,CE(100,200,y)+L(x,y,ex,ey)+L(x,y,x,y+82,'dm')+T(x-12*(th/30)-1,y+50,'θ')+`<ellipse class="dm" cx="${x}" cy="${ey}" rx="${l*sin(th)}" ry="13"/>`+O(ex,ey,7,'dt')+T((x+ex)/2-12,(y+ey)/2,o.l||'L','end')+(o.h?GR(50,250,180)+L(ex,ey+8,ex,179,'dm')+T(ex-6,ey+32,o.h,'end'):''),'conical pendulum'); };
+C(120,'A ball on a string moves in a horizontal circle so the string traces out a cone. What holds the ball <b>up</b>?',['The vertical part of the tension','The horizontal part of the tension','The centripetal force','Its speed'],'Split the tension into two components. Each one has a job.','$T cos θ = mg$ holds it up. $T sin θ = [mv^2|r]$ turns it.',{fig:cone(30)});
+C(120,'For that same cone, the <b>net</b> force on the ball points',['horizontally, toward the center of the circle','along the string','straight down','along the velocity'],'The ball stays at the same height and the same speed.','The vertical forces cancel. What is left is the horizontal part of the tension, aimed at the center.',{fig:cone(30)});
+C(120,'In a spinning room ride, the floor drops and riders stay stuck to the wall. Which force is the <b>centripetal</b> force?',['The normal force from the wall','Friction from the wall','Gravity','An outward force from the spin'],'Which force points toward the center of the room?','The wall pushes in. That push also makes friction possible, and friction is what holds riders up.');
+C(120,'The spinning room ride speeds up. Compared with before, the friction force on a rider who is not sliding is',['the same','larger','smaller','zero'],'Friction is balancing something that has not changed.','Static friction equals $mg$ as long as the rider stays put. More speed raises the <b>maximum</b> available friction, not the actual force.');
+C(120,'Will a heavier rider slide down the wall of the spinning room more easily than a light one?',['No, the mass cancels','Yes, they weigh more','No, heavier riders stick better','Only if the room is large'],'Write $μN = mg$ with $N = [mv^2|r]$.','Mass is on both sides. The minimum speed $√{[rg|μ]}$ has no mass in it.');
+Q(120,'Conical pendulum',R=>{ const m=R.r(200,600,50), l=R.r(60,120,10), th=R.p([20,25,30,37]), h=R.r(100,200,10), M=m/1000, r=l/100*sin(th), T0=M*g/cos(th), v=sq(g*r*tan(th)), t=sq(2*h/100/g); return {p:{m,l,th,h},q:`A ${m} g mass on a ${l} cm string moves in a horizontal circle so that the string makes θ = ${th}° with the vertical.`.replace('A 8','An 8'),fig:cone(th,{l:l+' cm',h:h+' cm'}),parts:[
+  A('What is the tension in the string?',T0,'N','The vertical component balances the weight. Use kilograms.',['$T cos θ = mg$',`$T = [(${M})(${g})|cos ${th}°] = ${n(T0)}~N$`],[[M*g,'Only the vertical component equals the weight.'],[M*g*cos(th),'Divide by the cosine.'],[M*g/sin(th),'The angle is measured from the vertical, so use cosine.']]),
+  A('What is the tangential speed?',v,'m/s','The horizontal component is the centripetal force. The radius is not the string length.',['$T sin θ = [mv^2|r]$ with $r = L sin θ$',`$r = ${l/100} sin ${th}° = ${n(r)}~m$`,`$v = √{gr tan θ} = √{(${g})(${n(r)}) tan ${th}°} = ${n(v)}~m/s$`],[[sq(g*l/100*tan(th)),'The radius is $L sin θ$, not $L$.']]),
+  A(`The string breaks when the mass is ${h} cm above the ground. How far does it travel horizontally?`,v*t,'m','It leaves along the tangent as a horizontal launch.',['$Δx = v√{[2h|g]}$',`$Δx = (${n(v)})(${n(t)}) = ${n(v*t)}~m$`])]}; });
+Q(120,'Two masses and a tube',R=>{ const m=R.r(.4,1.2,.1), M=R.r(2,6), r=R.r(60,150,10), F0=M*g, v=sq(F0*r/100/m); return {p:{m,M,r},q:`A string passes through a vertical tube. A ${m.toFixed(2)} kg mass on one end moves in a horizontal circle of radius ${r} cm, fast enough to hold up a ${M}.0 kg mass on the other end. Treat the string to the moving mass as horizontal.`,fig:F(320,190,`<ellipse class="dm" cx="150" cy="60" rx="100" ry="18"/><rect class="bx" x="145" y="48" width="10" height="62"/>`+L(150,48,250,60)+O(250,60,9,'bx')+T(266,80,'m_1','start')+L(150,110,150,140)+B(150,156,50,32,'m_2')+T(212,74,'r'),'mass circling above a tube holding up a hanging mass'),parts:[
+  A('What is the centripetal force?',F0,'N','The tension is the same on both ends of the string.',['$F_c = T = m_2g$',`$F_c = (${M})(${g}) = ${n(F0)}~N$`],[[m*g,'The tension holds up the hanging mass.']]),
+  A('What is the tangential velocity?',v,'m/s','Now use the mass that is circling.',['$m_2g = [m_1v^2|r]$',`$v = √{[(${n(F0)})(${r/100})|${m.toFixed(1)}]} = ${n(v)}~m/s$`],[[sq(g*r/100),'The circling mass is different from the hanging mass.'],[v*10,'Convert the radius to meters.']])]}; });
+Q(120,'Spinning room',R=>{ const r=R.r(4,14), u=R.p([.2,.25,.3,.4,.5]), v=sq(r*g/u); return {p:{r,u},q:`A spinning room ride has a radius of ${r} m. The coefficient of friction between the riders and the wall is ${u.toFixed(2)}.`,fig:F(300,170,`<ellipse class="bd" cx="150" cy="36" rx="95" ry="18"/><ellipse class="bd" cx="150" cy="130" rx="95" ry="18"/>`+L(55,36,55,130)+L(245,36,245,130)+O(68,70,7)+L(68,77,68,104)+L(68,104,62,122)+L(68,104,74,122)+L(68,84,78,96)+P('M105,160 Q150,170 190,160','cd')+V(184,162,197,157,'cv'),'person against the wall of a spinning cylinder'),parts:[
+  A('What minimum speed keeps riders from sliding down?',v,'m/s','Friction balances weight. The normal force is the centripetal force.',['$μN = mg$ and $N = [mv^2|r]$','$v = √{[rg|μ]}$',`$v = √{[(${r})(${g})|${u}]} = ${n(v)}~m/s$`],[[sq(r*g*u),'Solve $μ[mv^2|r] = mg$ again. The coefficient ends up on the bottom.'],[sq(r*g),'Include the coefficient of friction.']]),
+  A("What is the centripetal acceleration in g's?",1/u,"g's",'Use that speed, then divide by $g$.',['$a_c = [v^2|r]$',`$a_c = [(${n(v)})^2|${r}] = ${n(g/u)}~m/s²$`,`$[${n(g/u)}|${g}] = ${n(1/u)}$ g's`],[[g/u,'That is in m/s².']])]}; });
+
+C(121,'An unbalanced torque on an object makes it',['rotate with changing speed','rotate at constant speed','move in a straight line at constant speed','stay in equilibrium'],'What does an unbalanced force do? Think of the rotating version.','A net force changes velocity. A net torque changes how fast something spins.');
+C(121,'You use a wrench twice as long and push three times as hard at the same angle. The torque is',['6 times as large','5 times as large','3 times as large','2 times as large'],'$τ = rF sin θ$','Torque depends on the product of distance and force: $2 × 3 = 6$.');
+C(121,'To open a stuck door with the least force, push',['at the edge farthest from the hinges, perpendicular to the door','near the hinges, perpendicular to the door','at the far edge, along the door toward the hinges','in the middle at 45°'],'Maximize every factor in $τ = rF sin θ$.','Largest $r$ and $sin 90° = 1$. Pushing straight toward the hinges gives no torque at all.');
+C(121,'Two kids balance on a seesaw, and one weighs twice as much. The heavier kid sits',['half as far from the pivot','twice as far from the pivot','the same distance from the pivot','four times closer to the pivot'],'The two torques have to match.','$m_1r_1 = m_2r_2$. Twice the mass balances at half the distance.');
+C(121,'A force acts on a rod along a line that passes right through the axis. Its torque is',['zero','$rF$','the largest possible','equal to the force'],'What is the angle between $r$ and $F$?','The angle is 0° or 180°, so $sin θ = 0$. It can push on the axis, but it cannot turn the rod.');
+const rod=(th,f,r)=>F(320,160,`<rect class="bx" x="50" y="82" width="200" height="13"/>`+O(150,88.5,4,'dt')+T(150,72,'axis')+V(154,88.5,246,88.5,'cv')+T(200,113,'r = '+r)+(th===90?V(246,150,246,98)+T(254,138,f,'start'):V(246,86,246-74*cos(th),86-74*sin(th))+T(246-74*cos(th)-8,86-74*sin(th)+6,f,'end')+T(216,78,th+'°')),'force applied to a rod that turns about an axis');
+Q(121,'Torque on a rod',R=>{ const f=R.r(10,30), r=R.r(30,90,10); return {p:{f,r},q:`A ${f} N force pushes at a right angle on a rod, ${r} cm from the axis.`.replace(/A (8|11|18) N/,'An $1 N'),fig:rod(90,f+' N',r+' cm'),parts:[
+  A('What is the torque?',r/100*f,'N·m','Force times distance, in meters.',['$τ = rF sin θ$',`$τ = (${r/100})(${f}) sin 90° = ${n(r/100*f)}~N·m$`],[[r*f,'Convert centimeters to meters.']])]}; });
+Q(121,'Torque at an angle',R=>{ const f=R.r(10,30), r=R.r(20,80,10), th=R.p([30,40,50,60,70]); return {p:{f,r,th},q:`A ${f} N force acts on a rod ${r} cm from the axis, at ${th}° to the rod.`.replace(/A (8|11|18) N/,'An $1 N'),fig:rod(th,f+' N',r+' cm'),parts:[
+  A('What is the torque?',r/100*f*sin(th),'N·m','Only the part of the force perpendicular to the rod turns it.',['$τ = rF sin θ$',`$τ = (${r/100})(${f}) sin ${th}° = ${n(r/100*f*sin(th))}~N·m$`],[[r/100*f,'Include the angle.'],[r/100*f*cos(th),'Use sine for the perpendicular part.'],[r*f*sin(th),'Convert centimeters to meters.']])]}; });
+Q(121,'Sliding mass balance',R=>{ const M=R.p([.5,.8,1,1.2,1.5]), d=R.r(4,8), m=R.p([200,250,300,400]), x=M*1000*d/m; return {p:{M,d,m},q:`A lab balance has a ${M.toFixed(1)} kg test mass ${d}.0 cm from the pivot. A ${m} g mass slides along the other side. Ignore the mass of the arm.`,fig:F(340,150,L(50,90,320,90,'gd')+P('M118,92 L108,125 H128 Z','rp')+B(72,72,50,34,M+' kg')+B(252,90,30,30,'')+T(252,66,m+' g')+L(72,38,118,38,'dm')+T(95,30,d+' cm')+L(118,38,252,38,'dm')+T(185,30,'?'),'balance with a sliding mass'),parts:[
+  A('How far from the pivot does the sliding mass need to be?',x,'cm','Set the torques equal. $g$ cancels, and so do matching units.',['$m_1r_1 = m_2r_2$',`$r_2 = [(${M*1000}~g)(${d}~cm)|${m}~g] = ${n(x)}~cm$`],[[x/1000,'Use the same mass unit on both sides.'],[m*d/M/1000,'Upside down. The lighter mass sits farther out.']])]}; });
+Q(121,'Forces on a wheel',R=>{ const a=R.r(10,30,2), b=a+R.r(4,20,2); return {p:{a,b},q:`Three forces act at the rim of a wheel that is free to turn about its center. $F_2$ = ${a} N and $F_3$ = ${b} N. The wheel is in equilibrium.`,fig:F(300,180,O(150,92,52)+O(150,92,3,'dt')+L(150,92,186,55)+T(162,70,'r')+V(150,40,222,40)+T(230,45,'F_1','start')+V(202,92,202,156)+T(210,150,'F_2','start')+V(98,92,98,156)+T(88,150,'F_3','end'),'wheel with three tangent forces'),parts:[
+  A('What is $F_1$?',b-a,'N','Sort the forces into clockwise and counterclockwise. The radius cancels.',['$F_1r + F_2r = F_3r$',`$F_1 = ${b} - ${a} = ${b-a}~N$`],[[a+b,'$F_2$ turns the wheel clockwise and $F_3$ turns it counterclockwise.']])]}; });
+Q(121,'Balance a mobile',R=>{ const [m2,r3,r4]=R.p([[10,20,10],[12,20,10],[20,30,20],[10,30,15],[30,10,20],[15,20,12],[24,15,20]]), m3=m2*r3/r4, r2=R.p([20,30,40]), r1=R.p([10,20]), m1=(m2+m3)*r2/r1; return {p:{m2,r3,r4,r1,r2},q:`A mobile hangs at rest from massless rods. $m_2$ = ${m2} g, $r_1$ = ${r1} cm, $r_2$ = ${r2} cm, $r_3$ = ${r3} cm, and $r_4$ = ${r4} cm.`,fig:F(340,200,L(120,8,120,40)+L(70,40,250,40,'gd')+T(95,33,'r_1')+T(185,33,'r_2')+L(70,40,70,96)+B(70,112,44,32,'m_1')+L(250,40,250,88)+L(180,88,300,88,'gd')+T(215,81,'r_3')+T(275,81,'r_4')+L(180,88,180,136)+B(180,152,44,32,'m_2')+L(300,88,300,136)+B(300,152,44,32,'m_3'),'mobile with three hanging masses'),parts:[
+  A('What is $m_3$?',m3,'g','Balance the lower rod about its own string.',['$m_2r_3 = m_3r_4$',`$m_3 = [(${m2})(${r3})|${r4}] = ${n(m3)}~g$`],[[m2*r4/r3,'Upside down. Check which distance goes with which mass.']]),
+  A('What is $m_1$?',m1,'g','The right end of the upper rod holds both lower masses.',['$m_1r_1 = (m_2 + m_3)r_2$',`$m_1 = [(${m2} + ${n(m3)})(${r2})|${r1}] = ${n(m1)}~g$`],[[m2*r2/r1,'Both lower masses hang from that end.'],[m3*r2/r1,'Both lower masses hang from that end.']])]}; });
+TOPIC = 5; /* ---------------- WORK AND ENERGY: rows 122-127 ---------------- */
+C(122,'Car A has mass $m$ and speed $2v$. Car B has mass $2m$ and speed $v$. The kinetic energy of A compared with B is',['twice as large','the same','half as large','four times as large'],'Only one of mass and speed is squared.','$K_A = [1|2]m(2v)^2 = 2mv^2$ and $K_B = [1|2](2m)v^2 = mv^2$.');
+C(122,'You stretch a spring twice as far. The force needed and the energy stored become',['2 times the force, 4 times the energy','2 times the force, 2 times the energy','4 times the force, 4 times the energy','4 times the force, 2 times the energy'],'$F = kx$ and $U = [1|2]kx^2$','Force is proportional to $x$, and energy is proportional to $x^2$.');
+C(122,'Which graph shows the force <b>exerted by</b> a spring as it is stretched by $x$?',[mini([[0,0],[4,-2.2]],[-2.6,2.6],'F','x'),mini([[0,1.5],[4,1.5]],[-2.6,2.6],'F','x'),mini(x=>.14*x*x,[-2.6,2.6],'F','x'),mini([[0,-1.5],[4,-1.5]],[-2.6,2.6],'F','x')],"Hooke's law is $F_s = -kx$.",'The force grows in proportion to the stretch and points back toward equilibrium, so the line has a negative slope.',{og:1});
+C(122,'Can gravitational potential energy be negative?',['Yes, if the object is below the height you call zero','No, energy is never negative','Only if it is moving down','Only if the mass is very small'],'You get to choose where $h = 0$ is.','$U = mgh$ depends on your reference level. Only <b>changes</b> in potential energy mean anything physically. Kinetic energy can never be negative.');
+C(122,'A mass on a vertical spring is slowly lowered from the unstretched position to equilibrium. What happens to the two potential energies?',['Spring energy goes up, gravitational goes down','Both go up','Both go down','Spring energy goes down, gravitational goes up'],'One depends on stretch. The other depends on height.','More stretch means more $[1|2]kx^2$. Less height means less $mgh$.');
+C(122,"A car's speed triples. Its kinetic energy is multiplied by",['9','3','6','$√{3}$'],'$K = [1|2]mv^2$','Speed is squared, and $3^2 = 9$.');
+Q(122,'Kinetic energy',R=>{ const m=R.r(1,6,.2), v=R.r(2,9,.2); return {p:{m,v},q:`A ${m.toFixed(1)} kg mass moves at ${v.toFixed(1)} m/s.`,parts:[A('What is its kinetic energy?',m*v*v/2,'J','Square the speed before anything else.',['$K = [1|2]mv^2$',`$K = [1|2](${m})(${v})^2 = ${n(m*v*v/2)}~J$`],[[m*v*v,'You lost the one half.'],[m*v/2,'Square the speed.'],[m*v,'Square the speed and take half.']])]}; });
+Q(122,'Potential energy',R=>{ const m=R.r(2,12,.2), h=R.r(1.2,6,.2); return {p:{m,h},q:`${AN(m)} ${m.toFixed(1)} kg mass is lifted ${h.toFixed(1)} m above the ground.`,parts:[A('What is its potential energy, relative to the ground?',m*g*h,'J','Weight times height.',['$U = mgh$',`$U = (${m})(${g})(${h}) = ${n(m*g*h)}~J$`],[[m*h,'Multiply by $g$.']])]}; });
+Q(122,'Hanging spring',R=>{ const m=R.r(5,12,.2), x=R.r(15,35), m2=R.r(2,m-1.5,.2), th=30, k=m*g/(x/100); return {p:{m,x,m2},q:`${AN(m)} ${m.toFixed(1)} kg mass is slowly lowered on a vertical spring and stretches it ${x} cm at equilibrium.`,parts:[
+  A('What is the spring constant?',k,'N/m','At equilibrium, the spring force equals the weight.',['$kx = mg$',`$k = [(${m})(${g})|${x/100}] = ${n(k)}~N/m$`],[[k/100,'Convert centimeters to meters.'],[m/(x/100),'Use the weight, $mg$.']]),
+  A(`The mass is replaced with a ${m2.toFixed(1)} kg mass. What is the new equilibrium stretch?`,m2*g/k,'m','Same spring, new weight. Answer in meters.',['$x = [mg|k]$',`$x = [(${m2})(${g})|${n(k)}] = ${n(m2*g/k)}~m$`],[[100*m2*g/k,'That is in centimeters. This one asks for meters.']]),
+  A(`The ${m2.toFixed(1)} kg mass and spring are moved to a frictionless 30° incline, with the spring parallel to it. What is the stretch now?`,m2*g*.5/k,'m','The spring only balances the part of gravity along the incline.',['$kx = mg sin θ$',`$x = [(${m2})(${g}) sin 30°|${n(k)}] = ${n(m2*g*.5/k)}~m$`],[[m2*g/k,'On the incline, use $mg sin θ$.'],[m2*g*cos(30)/k,'Use sine for the part along the incline.']])]}; });
+Q(122,'Energy in a spring',R=>{ const m=R.r(10,40,2), x=R.r(20,50,5), d=R.r(10,30,5), k=m*g/(x/100), X=(x+d)/100; return {p:{m,x,d},q:`${AN(m)} ${m} kg mass is carefully lowered on a vertical spring and stretches it ${x} cm at equilibrium.`,parts:[
+  A('What is the spring constant?',k,'N/m','Spring force equals weight.',['$k = [mg|x]$',`$k = [(${m})(${g})|${x/100}] = ${n(k)}~N/m$`],[[k/100,'Convert centimeters to meters.']]),
+  A('How much energy is stored in the spring at equilibrium?',k*(x/100)**2/2,'J','Use the stretch in meters.',['$U_s = [1|2]kx^2$',`$U_s = [1|2](${n(k)})(${x/100})^2 = ${n(k*(x/100)**2/2)}~J$`],[[k*(x/100)**2,'You lost the one half.']]),
+  A(`The spring is stretched another ${d} cm. How much energy is stored in it now?`,k*X*X/2,'J','Use the total stretch from the natural length.',['$U_s = [1|2]k(x + Δx)^2$',`$U_s = [1|2](${n(k)})(${X})^2 = ${n(k*X*X/2)}~J$`],[[k*(d/100)**2/2,'Measure from the unstretched length, not from equilibrium.'],[k*((x/100)**2+(d/100)**2)/2,"Add the stretches first, then square."]])]}; });
+Q(122,'Reading a spring graph',R=>{ const k=R.p([2,3,4,5,8]), X=10, x=R.r(4,10); return {p:{k,x},q:'This graph shows the force needed to stretch a spring.',fig:gph({pts:[[0,0],[X,k*X]],xr:[0,11],yr:[0,k*11],xt:[2,4,6,8,10],yt:[2.5,5,7.5,10].map(v=>v*k),xl:'x (m)',yl:'F (N)'}),parts:[
+  A('What is the spring constant?',k,'N/m','Find the slope.',['$k = [F|x]$',`$k = [${k*X}|${X}] = ${k}~N/m$`],[[1/k,'Slope is rise over run.']]),
+  A(`How much energy is stored when it is stretched ${x} m?`,k*x*x/2,'J','It is the area of a triangle under the line.',['$U_s = [1|2]kx^2$',`$U_s = [1|2](${k})(${x})^2 = ${n(k*x*x/2)}~J$`],[[k*x*x,'The area is a triangle, not a rectangle.']])]}; });
+Q(122,'Breaking point',R=>{ const r=R.r(.5,2,.5), t=R.r(10,60,5); return {p:{r,t},q:`A mass moves in a circle on a frictionless horizontal surface at the end of a ${r.toFixed(1)} m string. The string breaks if its tension goes over ${t} N.`,parts:[
+  A('What is the maximum kinetic energy the mass can have?',t*r/2,'J','You do not need the mass. Solve $T = [mv^2|r]$ for $mv^2$.',['$mv^2 = Tr$','$K = [1|2]mv^2 = [1|2]Tr$',`$K = [1|2](${t})(${r}) = ${n(t*r/2)}~J$`],[[t*r,'That is $mv^2$. Take half of it.']])]}; });
+
+const ramps=F(340,120,GR(15,330,106)+P('M25,26 L100,106','cd')+O(25,20,6,'dt')+P('M130,26 Q135,100 215,106','cd')+O(130,20,6,'dt')+P('M245,26 Q315,30 322,106','cd')+O(245,20,6,'dt')+T(70,50,'A')+T(168,60,'B')+T(290,62,'C'),'three differently shaped slides with the same height');
+C(123,'Three identical blocks start from rest and slide down frictionless ramps with the same height but different shapes. Which is fastest at the bottom?',['They all have the same speed','A','B','C'],'Use energy. Does the shape show up anywhere?','$mgh = [1|2]mv^2$ gives $v = √{2gh}$. Only the height matters. The shape changes the time, not the final speed.',{fig:ramps});
+C(123,'A coaster starts from rest on a frictionless hill and reaches 20 m/s at the bottom. To reach 40 m/s, the hill has to be',['4 times as high','2 times as high','$√{2}$ times as high','8 times as high'],'$v^2 = 2gh$','Height is proportional to $v^2$. Double the speed and you need four times the height.');
+C(123,'A coaster starts from rest at the top of a frictionless hill. Halfway down (by height), its speed compared to the bottom is',['$[1|√{2}]$ as much, about 71%','half as much','one fourth as much','the same'],'Half the height means half the kinetic energy.','Half of the energy has turned into kinetic energy, and $v$ goes as the square root of $K$.');
+C(123,'A ball is thrown at an angle with no air resistance. Compared with the launch, its total mechanical energy at the top is',['the same','less, because it slowed down','more, because it is higher','zero'],'Is anything besides gravity doing work?','Some kinetic energy became potential energy. The total never changed.');
+C(123,'A heavy block and a light block slide from rest down the same frictionless slide. At the bottom they have',['the same speed, different kinetic energies','the same speed and the same kinetic energy','different speeds, the same kinetic energy','different speeds and kinetic energies'],'Mass cancels in one of these and not the other.','$v = √{2gh}$ has no mass in it. $K = mgh$ does, so the heavy block has more.');
+C(123,'A cart rolls from rest down a frictionless hill and reaches 4 m/s. If it starts with 3 m/s at the top instead, its speed at the bottom is',['5 m/s','7 m/s','4 m/s','25 m/s'],'Add energies, not speeds.','$v^2 = 3^2 + 4^2 = 25$, so $v = 5$ m/s.');
+Q(123,'Smooth incline',R=>{ const h=R.r(5,40), m=R.r(2,9), th=R.p([20,30,37]); return {p:{h},q:`${AN(m)} ${m} kg block slides from rest down a frictionless ${th}° incline. It starts ${h} m above the ground.`,fig:inc(th,{m:m+' kg',h:h+' m',at:.82}),parts:[
+  A('How fast is it moving at the bottom?',sq(2*g*h),'m/s','Not everything you are given matters. Use energy.',['$mgh = [1|2]mv^2$','$v = √{2gh}$',`$v = √{2(${g})(${h})} = ${n(sq(2*g*h))}~m/s$`],[[sq(2*g*h*sin(th)),'The height is already vertical. No angle needed.'],[2*g*h,'Take the square root.']])]}; });
+Q(123,'Energy of a thrown ball',R=>{ const m=R.r(100,400,50), v=R.r(15,40,5), th=R.p([30,45,60]), M=m/1000, E=M*v*v/2, c=v*cos(th); return {p:{m,v,th},q:`A ${m} g ball is thrown at ${v} m/s, ${th}° above the horizontal. Ignore air and measure height from the launch point.`,parts:[
+  A('What is its total mechanical energy at the top of its path?',E,'J','Total energy is conserved. Where is it easiest to calculate?',['$E = [1|2]mv_0^2$',`$E = [1|2](${M})(${v})^2 = ${n(E)}~J$`],[[M*c*c/2,'That is only the kinetic part at the top.'],[E*1000,'Convert grams to kilograms.']]),
+  A('How much of that is kinetic energy at the top?',M*c*c/2,'J','At the top it still has its horizontal velocity.',['$K = [1|2]m(v_0 cos θ)^2$',`$K = [1|2](${M})(${n(c)})^2 = ${n(M*c*c/2)}~J$`],[[0,'It is still moving horizontally.']])]}; });
+Q(123,'Coaster hill',R=>{ const h=R.r(12,50,2); return {p:{h},q:`A frictionless roller coaster starts at rest at the top of a ${h} m tall hill.`,parts:[
+  A('How fast is it moving when it is halfway down, by height?',sq(g*h),'m/s','It has dropped half the height.',['$mg[h|2] = [1|2]mv^2$',`$v = √{2(${g})(${h/2})} = ${n(sq(g*h))}~m/s$`],[[sq(2*g*h)/2,'Half the height is not half the speed.']]),
+  A('How fast is it moving at the bottom?',sq(2*g*h),'m/s','Now use the full height.',['$v = √{2gh}$',`$v = √{2(${g})(${h})} = ${n(sq(2*g*h))}~m/s$`])]}; });
+Q(123,'Vertical circle with energy',R=>{ const m=R.r(1,4,.5), r=R.r(.8,1.6,.2), v=R.r(6,10), h=R.r(1.5,3,.5), vb=sq(v*v+4*g*r), t=sq(2*h/g); return {p:{m,r,v,h},q:`A ${m.toFixed(1)} kg mass swings in a vertical circle on a ${r.toFixed(1)} m rope. Its speed at the top is ${v.toFixed(1)} m/s. The bottom of the circle is ${h.toFixed(1)} m above the ground.`,fig:F(300,200,O(150,82,54,'dm')+L(150,82,150,28)+T(160,60,'r')+O(150,28,6,'dt')+V(143,28,86,28,'cv')+T(80,20,v+' m/s')+GR(70,230,184)+L(150,138,150,183,'dm')+T(157,166,'h','start'),'mass swinging in a vertical circle'),parts:[
+  A('How fast is it moving at the bottom?',vb,'m/s','The rope does no work. How far does the mass drop from top to bottom?',['$[1|2]mv_b^2 = [1|2]mv_t^2 + mg(2r)$',`$v_b = √{${v}^2 + 4(${g})(${r})} = ${n(vb)}~m/s$`],[[sq(v*v+2*g*r),'It drops a full diameter.'],[v+sq(4*g*r),'Add energies, not speeds.']]),
+  A('What is the tension at the bottom?',m*g+m*vb*vb/r,'N','Use the new speed. The rope points up and gravity points down.',['$T - mg = [mv_b^2|r]$',`$T = (${m})(${g}) + [(${m})(${n(vb)})^2|${r}] = ${n(m*g+m*vb*vb/r)}~N$`],[[m*vb*vb/r,'The rope also holds up the weight.'],[m*vb*vb/r-m*g,'At the bottom the weight adds.']]),
+  A('If the rope breaks at the bottom, how far does the mass travel horizontally?',vb*t,'m','Horizontal launch from height $h$.',['$Δx = v_b√{[2h|g]}$',`$Δx = (${n(vb)})(${n(t)}) = ${n(vb*t)}~m$`])]}; });
+Q(123,'Quarter circle, then a drop',R=>{ const r=R.r(1.2,5,.2), h=R.r(1,5,.2), v=sq(2*g*r), t=sq(2*h/g); return {p:{r,h},q:`A small block slides from rest down a frictionless quarter circle of radius ${r.toFixed(1)} m. It leaves horizontally and drops ${h.toFixed(1)} m to the floor.`,fig:F(340,200,P('M50,20 A80,80 0 0 0 130,100 V180','cd')+L(130,20,73,77)+T(112,62,'r = '+r+' m','start')+`<rect class="bx" x="51" y="12" width="13" height="13"/>`+T(122,146,'h = '+h+' m','end')+GR(130,320,180)+P('M130,100 Q215,104 260,178','dm')+V(140,192,258,192,'cv')+T(200,174,'Δx'),'quarter circle ramp and a drop'),parts:[
+  A('How fast is it moving when it leaves the curve?',v,'m/s','It drops by the radius.',['$mgr = [1|2]mv^2$',`$v = √{2(${g})(${r})} = ${n(v)}~m/s$`]),
+  A('How far does it land from the base of the drop?',v*t,'m','Horizontal launch. The vertical velocity starts at zero.',['$Δx = v√{[2h|g]}$',`$t = √{[2(${h})|${g}]} = ${n(t)}~s$`,`$Δx = (${n(v)})(${n(t)}) = ${n(v*t)}~m$`])]}; });
+const track=(r,l,th,o={})=>{ const up=44, w=up/tan(th), X=165; return F(360,170,P(`M40,28 A90,90 0 0 0 130,118 H${X} L${X+w},${118-up} H${o.P?X+w+34:340}`,'cd')+L(130,28,66,92)+T(112,66,'r = '+r+' m','start')+`<rect class="bx" x="41" y="18" width="14" height="14"/>`+T(X+38,114,th+'°','start')+(l?T(X+w/2-12,118-up/2-6,l+' m','end'):'')+(o.P?O(X+w+34,118-up,4,'dt')+T(X+w+38,66,'P')+L(X+w+34,78,X+w+34,118,'dm')+T(X+w+40,104,o.P+' m','start')+GR(X,350,118):`<path class="bd" d="M340,50 V74 M340,62 h-5 l-4,-8 l-7,16 l-7,-16 l-7,16 l-7,-16 l-4,8"/>`)+(o.m?T(o.P?200:210,160,o.m,'middle','tk'):''),'curved track, incline, and '+(o.P?'a ledge':'a spring')); };
+Q(123,'Track into a spring',R=>{ const m=R.r(2,6,.4), r=R.r(3,6,.4), l=R.r(1.6,3,.2), x=R.r(15,40), H=r-l*.5, k=2*m*g*H/(x/100)**2; return {p:{m,r,l,x},q:`A ${m.toFixed(1)} kg mass slides from rest down a frictionless quarter circle of radius ${r.toFixed(1)} m, up a ${l.toFixed(1)} m long frictionless 30° incline, and into a spring. It compresses the spring ${x} cm.`,fig:track(r,l,30),parts:[
+  A('How much lower is the spring than the starting point?',H,'m','Down by the radius, then up by the height of the incline.',['$h = r - L sin θ$',`$h = ${r} - ${l} sin 30° = ${n(H)}~m$`],[[r-l,'The incline length is not its height.'],[r,'It climbs back up the incline.']]),
+  A('What is the spring constant?',k,'N/m','All of that potential energy ends up in the spring.',['$mgh = [1|2]kx^2$','$k = [2mgh|x^2]$',`$k = [2(${m})(${g})(${n(H)})|${x/100}^2] = ${n(k)}~N/m$`],[[k/2,'Check the one half in $[1|2]kx^2$.'],[k/10000,'Convert centimeters to meters.']])]}; });
+
+C(124,'When is the work done by a force <b>positive</b>?',['When part of the force points along the displacement','Only when the force is exactly along the displacement','Whenever something moves','When the force is perpendicular to the displacement'],'$W = Fr cos θ$. When is cosine positive?','Any angle less than 90° gives a positive cosine, so any component along the motion does positive work.');
+C(124,'What does the area under a force vs. displacement graph tell you?',['Work','Acceleration','Kinetic energy','The spring constant'],'Multiply N by m.','N·m = J. The area is the work done by that force.');
+C(124,'A mass moves in a horizontal circle at constant speed on a string. The work done by the tension is',['zero','positive','negative','$[mv^2|r]$ times the circumference'],'What is the angle between tension and velocity?','Tension points to the center and the motion is tangent, so they are always perpendicular. Kinetic energy never changes either.');
+C(124,'You push a crate across a rough floor at constant velocity. The <b>net</b> work on the crate is',['zero','$Fr$','$fr$','$μmgr$'],'What happens to the kinetic energy?','Your positive work and the negative work of friction cancel. $W_{net} = ΔK = 0$.');
+C(124,'You hold a heavy box still for a minute. How much work do you do <b>on the box</b>?',['None','Its weight times one minute','Its weight times its height above the floor','It depends on how strong you are'],'How far does the box move?','No displacement, no work. Your muscles get tired, but the box gains no energy.');
+C(124,'It takes work $W$ to get a car from rest to speed $v$. How much more work does it take to go from $v$ to $3v$?',['$8W$','$2W$','$9W$','$3W$'],'Compare kinetic energies at $v$ and $3v$.','At $3v$ the kinetic energy is $9W$. You already had $W$, so you need $8W$ more.');
+Q(124,'Work done by every force',R=>{ const m=R.r(3,6,.2), f=R.r(10,24,2), th=R.p([15,20,25,30]), d=R.r(8,20), W=f*d*cos(th); return {p:{m,f,th,d},q:`A ${m.toFixed(1)} kg mass is pulled at <b>constant velocity</b> along a horizontal surface by ${AN(f).toLowerCase()} ${f} N force at ${th}° above the horizontal. It moves ${d} m.`,fig:flat(m+' kg',f+' N',th,{fr:1}),parts:[
+  A('How much work does the applied force do?',W,'J','Use the part of the force along the motion.',['$W = Fr cos θ$',`$W = (${f})(${d}) cos ${th}° = ${n(W)}~J$`],[[f*d,'Include the angle.'],[f*d*sin(th),'Cosine goes with the direction of motion.']]),
+  A('How much work does friction do? Include the sign.',-W,'J','Constant velocity means the net work is zero.',['$W_F + W_f = 0$',`$W_f = -${n(W)}~J$`]),
+  A('How much work does gravity do?',0,'J','What is the angle between gravity and the displacement?',['$W_g = mgr cos 90° = 0~J$'],[[m*g*d,'Gravity is perpendicular to the motion.']]),
+  A('What is the net work?',0,'J','What happens to the kinetic energy?',['$W_{net} = ΔK = 0~J$'])]}; });
+Q(124,'Sliding down with friction',R=>{ const m=R.r(10,30), th=R.p([25,30,37]), u=R.p([.1,.15,.2]), d=R.r(4,10,.2), Wg=m*g*d*sin(th), Wf=-u*m*g*cos(th)*d; return {p:{m,th,u,d},q:`${AN(m)} ${m} kg mass starts at rest on a rough ${th}° incline and slides ${d.toFixed(1)} m along it. The coefficient of friction is ${u.toFixed(2)}.`,fig:inc(th,{m:m+' kg',len:d+' m',at:.78}),parts:[
+  A('How much work does gravity do?',Wg,'J','Weight times the vertical drop.',['$W_g = mgd sin θ$',`$W_g = (${m})(${g})(${d}) sin ${th}° = ${n(Wg)}~J$`],[[m*g*d,'Use the vertical drop, not the slope length.'],[m*g*d*cos(th),'Use sine to get the height.']]),
+  A('How much work does friction do? Include the sign.',Wf,'J','Friction opposes the motion. The normal force is $mg cos θ$.',['$W_f = -μmg cos θ · d$',`$W_f = -(${u})(${m})(${g}) cos ${th}° (${d}) = ${n(Wf)}~J$`],[[-u*m*g*d,'The normal force is $mg cos θ$ on an incline.']]),
+  A('What is the change in kinetic energy?',Wg+Wf,'J','Work-energy theorem.',['$ΔK = W_{net} = W_g + W_f$',`$ΔK = ${n(Wg)} - ${n(-Wf)} = ${n(Wg+Wf)}~J$`],[[Wg-Wf,'Friction takes energy away.']])]}; });
+Q(124,'Net work to speed up',R=>{ const m=R.r(1,5,.2), a=R.r(5,25,5), b=a+R.r(10,50,5); return {p:{m,a,b},q:`The speed of a ${m.toFixed(1)} kg mass goes from ${a} m/s to ${b} m/s.`,parts:[
+  A('How much net work was done on it?',m*(b*b-a*a)/2,'J','Net work equals the change in kinetic energy.',['$W_{net} = [1|2]mv^2 - [1|2]mv_0^2$',`$W = [1|2](${m})(${b}^2 - ${a}^2) = ${n(m*(b*b-a*a)/2)}~J$`],[[m*(b-a)**2/2,'Square each speed first, then subtract.']])]}; });
+Q(124,'Work on a spring',R=>{ const k=R.r(150,500,50), W=R.r(50,600,10); return {p:{k,W},q:`${W} J of work is done stretching a spring from its natural length. The spring constant is ${k} N/m.`,parts:[
+  A('How far is it stretched?',sq(2*W/k),'m','All of the work is stored in the spring.',['$W = [1|2]kx^2$',`$x = √{[2(${W})|${k}]} = ${n(sq(2*W/k))}~m$`],[[sq(W/k),'Check the one half in $[1|2]kx^2$.'],[2*W/k,'Take the square root.'],[W/k,'Solve $[1|2]kx^2 = W$ for $x$.']])]}; });
+Q(124,'Pushing up an incline',R=>{ const m=R.r(4,15), th=R.p([20,30,37]), W=R.r(40,300,10), d=W/m/g/sin(th); return {p:{m,th,W},q:`${W} J of work is done pushing ${AN(m).toLowerCase()} ${m} kg mass up a frictionless ${th}° incline at constant speed.`,fig:inc(th,{m:m+' kg',at:.4}),parts:[
+  A('How far does it move along the incline?',d,'m','The speed is constant, so all the work becomes potential energy.',['$W = mgd sin θ$',`$d = [${W}|(${m})(${g}) sin ${th}°] = ${n(d)}~m$`],[[W/m/g,'That is the height. The question asks for distance along the incline.'],[W/m/g/cos(th),'Use sine.']])]}; });
+Q(124,'Lift it and speed it up',R=>{ const m=R.r(100,800,50), h=R.r(10,50,5), v=R.r(10,60,5); return {p:{m,h,v},q:`${AN(m)} ${m} kg mass starts at rest on the ground.`,parts:[
+  A(`How much work does it take to lift it ${h} m and have it moving at ${v} m/s when it gets there?`,m*g*h+m*v*v/2,'J','You pay for two kinds of energy.',['$W = mgh + [1|2]mv^2$',`$W = (${m})(${g})(${h}) + [1|2](${m})(${v})^2 = ${n(m*g*h+m*v*v/2)}~J$`],[[m*g*h,'Add the kinetic energy.'],[m*v*v/2,'Add the potential energy.']])]}; });
+
+C(125,'You move a box from the floor to a shelf by two different paths. The work done by gravity',['is the same for both paths','is larger for the longer path','is larger for the steeper path','depends on your speed'],'Gravity is a conservative force.','For a conservative force, only the start and end points matter. The path does not.');
+C(125,'A block is pulled to the right by force $F$ with friction $f$ against it, and it <b>speeds up</b>. Which is true about the sizes of the works?',['$W_F > W_f$, and gravity and the normal force do none','$W_F = W_f$, and gravity and the normal force do none','$W_F > W_f > W_g > 0$','They all add up to zero'],'It gains kinetic energy. Also check the angles for $N$ and $mg$.','The net work is positive because $K$ increases. Gravity and the normal force are perpendicular to the motion, so they do zero work.');
+C(125,'A block is pulled horizontally a distance $r$ across a rough floor by force $F$ angled up at $θ$. Which equation is <b>wrong</b>?',['$W_g = mgr$','$W_F = Fr cos θ$','$W_N = 0$','$W_f = -fr$'],'Which force is perpendicular to the motion but has a nonzero answer here?','Gravity points down and the block moves sideways, so gravity does no work.');
+C(125,'A car doubles its speed. With the same braking force, its stopping distance is',['4 times as long','2 times as long','$√{2}$ times as long','the same'],'The brakes have to remove all the kinetic energy: $fd = [1|2]mv^2$.','Doubling $v$ gives four times the energy, so the same force needs four times the distance.');
+C(125,'Two blocks of different mass slide at the same speed onto the same rough floor. Which goes farther?',['They go the same distance','The heavier one','The lighter one','Not enough information'],'Set $μmgd = [1|2]mv^2$.','More mass means more energy and also more friction. The mass cancels: $d = [v^2|2μg]$.');
+C(125,'A leaf falls at constant speed. As it falls, its total mechanical energy',['decreases','stays the same','increases','is all kinetic'],'$K$ is constant. What happens to $U$?','Its height drops and its speed does not change, so mechanical energy is lost. Air resistance does negative work.');
+Q(125,'Stopping distance two ways',R=>{ const v=R.r(10,30), u=R.p([.2,.25,.3,.4,.5]), d=v*v/2/u/g; return {p:{v,u},q:`A mass moving at ${v} m/s slides along a rough horizontal surface. The coefficient of friction is ${u.toFixed(2)}.`,parts:[
+  A('First use forces. What is the size of its acceleration?',u*g,'m/s²','Friction is the only horizontal force.',['$μmg = ma$',`$a = (${u})(${g}) = ${n(u*g)}~m/s²$`]),
+  A('Now use energy. How far does it slide before stopping?',d,'m','Friction removes all the kinetic energy.',['$μmgd = [1|2]mv^2$','$d = [v^2|2μg]$',`$d = [${v}^2|2(${u})(${g})] = ${n(d)}~m$`],[[2*d,'Check the one half in $[1|2]mv^2$.']])]}; });
+Q(125,'Quarter circle to a rough floor',R=>{ const r=R.r(1,4,.5), k=R.p([1.5,2,2.5,3,4]), d=r*k; return {p:{r,k},q:`A mass slides from rest down a frictionless quarter circle of radius ${r.toFixed(1)} m. It then slides ${n(d)} m across a rough horizontal surface and stops.`,fig:F(340,150,P('M40,20 A90,90 0 0 0 130,110 H320','cd')+L(130,20,66,84)+T(106,56,'r = '+r+' m','start')+`<rect class="bx" x="41" y="10" width="14" height="14"/>`+L(130,126,290,126,'dm')+T(210,142,n(d)+' m')+T(210,102,'rough','middle','tk'),'quarter circle onto a rough floor'),parts:[
+  A('What is the coefficient of friction?',1/k,'','Compare the energy at the top with the work done by friction. Plenty cancels.',['$mgr = μmgd$','$μ = [r|d]$',`$μ = [${r}|${n(d)}] = ${n(1/k)}$`],[[k,'Upside down.']])]}; });
+Q(125,'Rough incline with energy',R=>{ const th=R.p([25,30,37,40]), u=R.p([.1,.15,.2,.25]), d=R.r(3,10,.2), v=sq(2*g*d*(sin(th)-u*cos(th))); return {p:{th,u,d},q:`A mass starts at rest at the top of a rough ${th}° incline that is ${d.toFixed(1)} m long. The coefficient of kinetic friction is ${u.toFixed(2)}.`,fig:inc(th,{len:d+' m',at:.82}),parts:[
+  A('How fast is it moving at the bottom?',v,'m/s','Start with potential energy, take out the work done by friction, and the rest is kinetic.',['$mgd sin θ - μmg cos θ · d = [1|2]mv^2$','$v = √{2gd(sin θ - μ cos θ)}$',`$v = √{2(${g})(${d})(sin ${th}° - ${u} cos ${th}°)} = ${n(v)}~m/s$`],[[sq(2*g*d*sin(th)),'Friction removes some of the energy.'],[sq(2*g*d),'The vertical drop is $d sin θ$.'],[sq(2*g*d*(sin(th)+u*cos(th))),'Friction takes energy away, so subtract it.']])]}; });
+Q(125,'Track with a rough incline',R=>{ const m=R.r(2,6,.4), r=R.r(3,6,.4), l=R.r(1.6,3,.2), u=R.p([.1,.2,.3]), x=R.r(10,30), E=m*g*(r-l*.5), Wf=u*m*g*cos(30)*l, k=2*(E-Wf)/(x/100)**2; return {p:{m,r,l,u,x},q:`A ${m.toFixed(1)} kg mass slides from rest down a frictionless quarter circle of radius ${r.toFixed(1)} m, then up a ${l.toFixed(1)} m long 30° incline with $μ_k$ = ${u.toFixed(2)}, then into a spring on a frictionless surface. It compresses the spring ${x} cm.`,fig:track(r,l,30,{m:'only the incline is rough'}),parts:[
+  A('How much energy does friction remove on the incline?',Wf,'J','Friction force times the length of the incline.',['$|W_f| = μmg cos θ · L$'.replace(/\|/g,'∣'),`$(${u})(${m})(${g}) cos 30° (${l}) = ${n(Wf)}~J$`],[[u*m*g*l,'The normal force is $mg cos θ$ on an incline.']]),
+  A('What is the spring constant?',k,'N/m','Starting energy, minus the energy to climb, minus friction, all goes into the spring.',['$mg(r - L sin θ) - μmg cos θ · L = [1|2]kx^2$',`$[1|2]kx^2 = ${n(E)} - ${n(Wf)} = ${n(E-Wf)}~J$`,`$k = [2(${n(E-Wf)})|${x/100}^2] = ${n(k)}~N/m$`],[[2*E/(x/100)**2,'Subtract the energy lost to friction.'],[k/2,'Check the one half in $[1|2]kx^2$.'],[k/10000,'Convert centimeters to meters.']])]}; });
+Q(125,'Off the ledge',R=>{ const r=R.r(2.4,5,.2), h=R.r(.8,1.6,.2), u=R.p([.1,.15,.2]), th=37, v=sq(2*g*(r-h-u*h/tan(th))), t=sq(2*h/g); return {p:{r,h,u},q:`A mass slides from rest down a frictionless quarter circle of radius ${r.toFixed(1)} m, then up a ${th}° incline with $μ_k$ = ${u.toFixed(2)} to a frictionless ledge. Point P, at the edge of the ledge, is ${h.toFixed(1)} m above the ground.`,fig:track(r,0,37,{P:h,m:'only the incline is rough'}),parts:[
+  A('How fast is the mass moving at point P?',v,'m/s','You need the length of the incline to get the work done by friction: $L = [h|sin θ]$.',['$mgr = mgh + μmg cos θ [h|sin θ] + [1|2]mv^2$',`$v = √{2g(r - h - μ[h|tan θ])}$`,`$v = √{2(${g})(${r} - ${h} - ${n(u*h/tan(th))})} = ${n(v)}~m/s$`],[[sq(2*g*(r-h)),'Friction removes some energy on the incline.'],[sq(2*g*r),'It has to climb to P.']]),
+  A('How far from P does it land, measured horizontally?',v*t,'m','Horizontal launch from that height.',['$Δx = v√{[2h|g]}$',`$Δx = (${n(v)})(${n(t)}) = ${n(v*t)}~m$`])]}; });
+
+C(126,'A car speeds up while driving up a hill. Ignoring friction, the work needed equals',['the kinetic energy gained plus the potential energy gained','only the potential energy gained','only the kinetic energy gained','the kinetic energy gained minus the potential energy gained'],'Which kinds of energy went up?','It is faster and it is higher, so the work has to pay for both.');
+C(126,'You raise a box 1 m, either straight up or along a frictionless 30° ramp, at constant speed. Along the ramp you use',['half the force over twice the distance, for the same work','half the force and half the work','the same force over twice the distance, for twice the work','half the force over the same distance'],'$sin 30° = 0.5$. How long is the ramp?','The force is $mg sin 30° = [1|2]mg$ and the ramp is 2 m long. A ramp saves force, not work.');
+C(126,'Two people lift identical boxes to the same shelf. One takes twice as long. Compare the work done on the boxes.',['It is the same','The slow person does twice as much','The fast person does twice as much','The slow person does half as much'],'Is time anywhere in $W = Fr cos θ$?','Same weight, same height, same work. Time does not enter into it.');
+Q(126,'Straight up or along the ramp',R=>{ const m=R.r(5,20), h=R.r(1,4,.5), th=R.p([20,30,37]), v=R.p([.2,.4,.5]), L0=h/sin(th), f=m*g*sin(th); return {p:{m,h,th,v},q:`Two identical ${m} kg masses are raised ${h.toFixed(1)} m at a constant ${v} m/s. One goes straight up. The other slides up a frictionless ${th}° incline.`,fig:inc(th,{m:m+' kg',h:h+' m',at:.45}),parts:[
+  A('How far does the second mass move along the incline?',L0,'m','The height is the side opposite the angle.',['$L = [h|sin θ]$',`$L = [${h}|sin ${th}°] = ${n(L0)}~m$`],[[h*sin(th),'The incline has to be longer than the height.']]),
+  A('How long does that take?',L0/v,'s','Constant speed.',['$t = [L|v]$',`$t = [${n(L0)}|${v}] = ${n(L0/v)}~s$`]),
+  A('What force pushes it up the incline?',f,'N','Constant speed means the forces along the incline balance.',['$F = mg sin θ$',`$F = (${m})(${g}) sin ${th}° = ${n(f)}~N$`],[[m*g,'That is the force for lifting straight up.']]),
+  A('How much work is done on the mass that goes straight up?',m*g*h,'J','Force times distance.',['$W = mgh$',`$W = (${m})(${g})(${h}) = ${n(m*g*h)}~J$`]),
+  A('How much work is done pushing the other one up the incline?',m*g*h,'J','Less force, more distance.',['$W = FL$',`$W = (${n(f)})(${n(L0)}) = ${n(m*g*h)}~J$, the same`])]}; });
+Q(126,'Car accelerating uphill',R=>{ const m=R.r(800,1600,100), v=R.r(15,30,5), t=R.r(8,14), th=R.p([5,8,10,15]), d=v*t/2, h=d*sin(th); return {p:{m,v,t,th},q:`${AN(m)} ${m} kg car accelerates uniformly up a ${th}° incline, from rest to ${v} m/s in ${t} s. Ignore friction.`,fig:inc(th,{m:'car',at:.35}),parts:[
+  A('How far does it go along the incline?',d,'m','Average speed times time.',['$d = [1|2](v_0 + v)t$',`$d = [1|2](${v})(${t}) = ${n(d)}~m$`],[[v*t,'It is not at top speed the whole time.']]),
+  A('How much height does it gain?',h,'m','Opposite side of the triangle.',['$h = d sin θ$',`$h = (${n(d)}) sin ${th}° = ${n(h)}~m$`]),
+  A('How much work does that take?',m*v*v/2+m*g*h,'J','Pay for the speed and for the height.',['$W = [1|2]mv^2 + mgh$',`$W = [1|2](${m})(${v})^2 + (${m})(${g})(${n(h)}) = ${n(m*v*v/2+m*g*h)}~J$`],[[m*v*v/2,'It also gained height.'],[m*g*h,'It also gained speed.']])]}; });
+
+const osc=f=>mini(f,[-2.4,2.6],'K','x',{xr:[-4,4]}), oscU=f=>mini(f,[-2.4,2.6],'U','x',{xr:[-4,4]});
+const shm=F(340,130,GR(40,320,98)+L(40,50,40,98,'gd')+`<path class="bd" d="M40,78 h14 l5,-10 l9,20 l9,-20 l9,20 l9,-20 l9,20 l9,-20 l5,10 h12"/>`+B(155,78,40,38,'m')+L(90,20,90,96,'dm')+L(155,20,155,56,'dm')+L(220,20,220,96,'dm')+T(90,15,'A')+T(155,15,'B')+T(220,15,'C')+T(155,118,'B is the equilibrium position','middle','tk'),'mass on a spring oscillating between A and C');
+C(127,'A mass on a spring oscillates about $x = 0$. Which graph shows its <b>kinetic</b> energy against position?',[osc(x=>2*(1-x*x/16)),osc(x=>2*x*x/16),osc(x=>2-Math.abs(x)/2),osc(x=>x/2)],'Where is it fastest? Where does it stop?','It is fastest at the center and stops at both ends. $K = E - [1|2]kx^2$ is a parabola opening down.',{og:1});
+C(127,'A mass on a spring oscillates about $x = 0$. Which graph shows its <b>potential</b> energy against position?',[oscU(x=>2*x*x/16),oscU(x=>2*(1-x*x/16)),oscU(x=>Math.abs(x)/2),oscU(x=>-x/2)],'$U = [1|2]kx^2$','It is a parabola with its lowest point at the center, and largest at both ends.',{og:1});
+C(127,'A mass oscillates between A and C. Where is the size of its <b>acceleration</b> the smallest?',['At B','At A','At C','At A and C'],'Acceleration follows the net force. Where is the spring relaxed?','At equilibrium the spring force is zero, so the acceleration is zero. The speed is largest there.',{fig:shm});
+C(127,'Same mass, same spring. Where is the <b>restoring force</b> strongest?',['At A and C','At B','At A only','It is the same everywhere'],'$F = -kx$','Force grows with distance from equilibrium, so it peaks at both ends.',{fig:shm});
+C(127,'You replace the bob of a pendulum with one twice as heavy. Its frequency',['stays the same','doubles','is cut in half','increases by $√{2}$'],'$T = 2π√{[L|g]}$','There is no mass in the equation. Only length and gravity matter.');
+C(127,'You want a mass on a spring to oscillate at twice the frequency. You could',['use a spring 4 times as stiff','use a spring twice as stiff','use 4 times the mass','pull it back twice as far'],'$f = [1|2π]√{[k|m]}$','Frequency goes as $√{k}$, so you need four times the $k$. How far you pull it does not affect the frequency.');
+Q(127,'Spring oscillator',R=>{ const m=R.r(1,5,.2), x=R.r(8,25), A0=R.r(4,12), k=m*g/(x/100), a=A0/100, w=sq(k/m); return {p:{m,x,A0},q:`A spring with a ${m.toFixed(1)} kg mass on it is slowly lowered ${x} cm to its equilibrium position.`,parts:[
+  A('What is the spring constant?',k,'N/m','Spring force balances weight.',['$k = [mg|x]$',`$k = [(${m})(${g})|${x/100}] = ${n(k)}~N/m$`],[[k/100,'Convert centimeters to meters.']]),
+  A(`The mass is pulled down another ${A0}.0 cm. How much energy is stored in the spring, measured from its natural length?`,k*((x+A0)/100)**2/2,'J','Use the total stretch.',['$U_s = [1|2]kx_{total}^2$',`$U_s = [1|2](${n(k)})(${(x+A0)/100})^2 = ${n(k*((x+A0)/100)**2/2)}~J$`],[[k*a*a/2,'That is the energy of the oscillation. The question asks from the natural length.']]),
+  A('The mass is released. What is its maximum speed?',a*w,'m/s',`It oscillates about equilibrium with an amplitude of ${A0}.0 cm.`,['$[1|2]mv_{max}^2 = [1|2]kA^2$','$v_{max} = A√{[k|m]}$',`$v_{max} = (${a})√{[${n(k)}|${m}]} = ${n(a*w)}~m/s$`],[[(x+A0)/100*w,'The amplitude is measured from equilibrium.']]),
+  A('What is the frequency?',w/2/PI,'Hz','It depends only on $k$ and $m$.',['$f = [1|2π]√{[k|m]}$',`$f = [1|2π]√{[${n(k)}|${m}]} = ${n(w/2/PI)}~Hz$`],[[w,'Divide by $2π$.'],[2*PI/w,'That is the period.']])]}; });
+Q(127,'Dropped onto a spring',R=>{ const k=R.r(120,400,10), m=R.r(2,8,.5), d=2*m*g/k, w=sq(k/m); return {p:{k,m},q:`A vertical spring with k = ${k} N/m hangs from the ceiling. A ${m.toFixed(1)} kg mass is attached while the spring is kept from stretching. Then the mass is released from rest.`,parts:[
+  A('What is the greatest distance the mass falls?',d,'m','At the lowest point it stops for an instant, so use energy. It falls past equilibrium.',['$mgd = [1|2]kd^2$','$d = [2mg|k]$',`$d = [2(${m})(${g})|${k}] = ${n(d)}~m$`],[[d/2,'That is the equilibrium position. It is still moving there.']]),
+  A('What is the frequency of the oscillation?',w/2/PI,'Hz','Only $k$ and $m$ matter.',['$f = [1|2π]√{[k|m]}$',`$f = [1|2π]√{[${k}|${m}]} = ${n(w/2/PI)}~Hz$`],[[w,'Divide by $2π$.'],[2*PI/w,'That is the period.']])]}; });
+Q(127,'Pendulum length',R=>{ const f=R.p([.4,.5,.6,.75,.8,1,1.25]); return {p:{f},q:`You want a pendulum with a frequency of ${f} Hz.`,parts:[
+  A('What is its period?',1/f,'s','Reciprocal of frequency.',['$T = [1|f]$',`$T = [1|${f}] = ${n(1/f)}~s$`]),
+  A('How long should it be?',g/4/PI/PI/f/f,'m','Square both sides of the period equation to free $L$.',['$T = 2π√{[L|g]}$','$L = [gT^2|4π^2]$',`$L = [(${g})(${n(1/f)})^2|4π^2] = ${n(g/4/PI/PI/f/f)}~m$`],[[g/2/PI/f,'Square the period and the $2π$.']])]}; });
+Q(127,'Gravity from a pendulum',R=>{ const l=R.r(30,90,10), r=R.r(16,40,2), m=R.r(1,4), f=r/60, gp=4*PI*PI*f*f*l/100; return {p:{l,r},q:`On a new planet, a pendulum with a ${m}.0 kg bob and a ${l} cm string oscillates ${r} times per minute.`,parts:[
+  A('What is its period?',60/r,'s','How many seconds for each oscillation?',['$T = [60~s|number]$',`$T = [60|${r}] = ${n(60/r)}~s$`],[[r/60,'That is the frequency.']]),
+  A('What is the acceleration of gravity there?',gp,'m/s²','One of the givens is not needed.',['$T = 2π√{[L|g]}$','$g = [4π^2L|T^2]$',`$g = [4π^2(${l/100})|(${n(60/r)})^2] = ${n(gp)}~m/s²$`],[[gp*100,'Convert centimeters to meters.']])]}; });
+/* ---------- app ---------- */
+const TOPICS = ['1D Kinematics','2D Kinematics','Laws of Motion','Force Applications','Circular and Torque','Work and Energy'];
+const EQS = [
+ [['$v = v_0 + at$','no displacement'],['$Δx = v_0t + [1|2]at^2$','no final velocity'],['$v^2 = v_0^2 + 2aΔx$','no time'],['$Δx = [v_0 + v|2]t$','no acceleration'],['$v = [Δx|Δt]$','slope of x-t'],['$a = [Δv|Δt]$','slope of v-t']],
+ [['$a = g sin θ$','frictionless incline'],['$v_{0x} = v_0 cos θ$','horizontal component'],['$v_{0y} = v_0 sin θ$','vertical component'],['$x = v_{0x}t$','horizontal motion'],['$y = v_{0y}t - [1|2]gt^2$','vertical motion'],['$v = √{v_x^2 + v_y^2}$','speed']],
+ [['$ΣF = ma$','2nd law'],['$F_{AB} = -F_{BA}$','3rd law'],['$F_g = mg$','weight'],['$N = mg cos θ$','normal force on an incline'],['$F_{∥} = mg sin θ$','gravity along an incline'],['$N = m(g + a)$','elevator, up is positive']],
+ [['$f_s ≤ μ_sN$','static friction'],['$f_k = μ_kN$','kinetic friction'],['$ΣF = (m_1 + m_2)a$','connected objects'],['$a = g(sin θ - μ_k cos θ)$','sliding down with friction']],
+ [['$a_c = [v^2|r]$','centripetal acceleration'],['$F_c = [mv^2|r]$','net force toward the center'],['$v = [2πr|T]$','speed and period'],['$f = [1|T]$','frequency'],['$v = √{rg}$','slowest speed at the top of a loop'],['$τ = rF sin θ$','torque']],
+ [['$W = Fr cos θ$','work'],['$W_{net} = ΔK$','work-energy theorem'],['$K = [1|2]mv^2$','kinetic'],['$U_g = mgh$','gravitational potential'],['$F_s = -kx$',"Hooke's law"],['$U_s = [1|2]kx^2$','spring potential'],['$T = 2π√{[m|k]}$','mass on a spring'],['$T = 2π√{[L|g]}$','pendulum']]];
+const $ = id => document.getElementById(id), KEY = 'physics-row-lab';
+const S = {t:0,row:0,mode:'mix',g:9.8,ok:0,tot:0,streak:0,best:0,tape:[],m:{},cur:null};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+g = S.g;
+let queue = [], cur = null, st = null;
+const pool = () => BANK.filter(b => b.t === S.t && (!S.row || b.r === S.row) && (S.mode === 'mix' || b.k === S.mode));
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const newSeed = () => Math.floor(Math.random()*1e9);
+const press = (el, f) => [...el.children].forEach(b => b.setAttribute('aria-pressed', f(b)));
+
+function fill() { let c = shuffle(pool().filter(b => b.k === 'c')), p = shuffle(pool().filter(b => b.k === 'p')); queue = [];
+  /* alternate so a mixed set really is mixed */
+  while (c.length || p.length) { const a = c.length*Math.random() > p.length*Math.random() ? c : p; queue.push((a.length ? a : c.length ? c : p).pop()); } }
+function next() { if (!queue.length) fill(); let b = queue.shift(); if (cur && b === cur && queue.length) { queue.push(b); b = queue.shift(); } show(b, newSeed()); }
+function show(b, seed) {
+  cur = b; S.cur = [b.id, seed]; save();
+  st = {seed, tries:0, hints:0, clean:true, done:false, part:0, log:[], fb:null, missed:false};
+  if (b.k === 'c') st.order = shuffle(b.o.map((_, i) => i)), st.wrong = [];
+  else st.o = b.gen(rng(seed));
+  draw();
+}
+function score(kind) { S.tot++; if (kind === 'miss') { S.streak = 0; st.missed = true; st.clean = false; } else { S.ok++; S.streak++; S.best = Math.max(S.best, S.streak); if (kind !== 'good') st.clean = false; }
+  S.tape.push(kind); S.tape = S.tape.slice(-12); }
+function finish() { st.done = true; if (st.clean) S.m[cur.id] = 1; if (st.missed) queue.splice(Math.min(3, queue.length), 0, cur); save(); stats(); }
+
+const letter = i => String.fromCharCode(65 + i);
+function draw(focus) {
+  const b = cur, c = $('card'); let h = `<div class="meta"><span>Row ${b.r}</span><span>${b.k === 'c' ? 'Concept' : b.name}</span></div>`;
+  const body = b.k === 'c' ? b : st.o;
+  h += `<p class="q">${tx(body.q)}</p>`;
+  if (body.fig) h += `<div class="fig">${body.fig}${body.note ? `<p>${body.note}</p>` : ''}</div>`;
+  if (b.k === 'c') {
+    h += `<div class="opts${b.og ? ' g' : ''}">` + st.order.map((src, i) => { const w = st.wrong.includes(src), r = st.done && src === 0;
+      return `<button class="opt${r ? ' right' : w ? ' wrong' : ''}" data-o="${src}" ${st.done || w ? 'disabled' : ''}><b>${letter(i)}</b><span>${b.og ? b.o[src] : tx(b.o[src])}</span></button>`; }).join('') + '</div>';
+    if (st.done) h += `<div class="fb ${st.missed ? 'x' : 'y'}"><p><b>${st.missed ? 'The right answer is highlighted.' : 'Correct.'}</b> ${tx(b.e)}</p></div>`;
+    else if (st.hints) h += `<div class="fb h"><p>${st.tries ? 'Not quite. ' : ''}${tx(b.h)}</p></div>`;
+  } else {
+    const ps = st.o.parts, many = ps.length > 1;
+    h += '<div>' + ps.map((p, i) => { if (i > st.part) return ''; const L0 = many ? `<b>${letter(i)}.</b> ` : '', past = st.log[i];
+      let s = `<div class="part"><p class="ask">${L0}${tx(p.ask)}</p>`;
+      const stepsHtml = `<ul class="steps">${p.steps.map(z => `<li>${tx(z)}</li>`).join('')}</ul>`;
+      if (past) s += `<p class="got ${past.kind === 'miss' ? 'x' : 'y'}">${past.kind === 'miss' ? 'Answer: ' : 'Correct: '}${mth(n(p.v))} ${p.u}</p>${stepsHtml}`;
+      else { s += `<form class="ans" id="f"><input id="inp" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer${p.u ? ' in ' + p.u : ''}" value="${st.val || ''}"><em>${p.u || 'no units'}</em><button class="btn p">Check</button></form>`;
+        if (st.fb) s += `<div class="fb x"><p>${tx(st.fb)}</p></div>`;
+        if (st.hints) s += `<div class="fb h"><p>${tx(p.hint)}</p>${st.hints > 1 ? `<p>Start from ${tx(p.steps[0])}</p>` : ''}</div>`; }
+      return s + '</div>'; }).join('') + '</div>';
+  }
+  const act = [];
+  if (st.done) { act.push('<button class="btn p" id="nx">Next question</button>'); if (b.k === 'p') act.push('<button class="btn" id="again">Same problem, new numbers</button>'); }
+  else if (b.k === 'c') { if (!st.hints) act.push('<button class="btn" id="hint">Give me a hint</button>'); act.push('<button class="btn" id="nx">Skip</button>'); }
+  else { if (st.hints < 2) act.push(`<button class="btn" id="hint">${st.hints ? 'Show the equation' : 'Give me a hint'}</button>`); else act.push('<button class="btn" id="sol">Show the solution</button>'); act.push('<button class="btn" id="nx">Skip</button>'); }
+  h += `<div class="act">${act.join('')}</div>`;
+  c.innerHTML = h;
+  c.querySelectorAll('.opt').forEach(e => e.onclick = () => pick(+e.dataset.o));
+  if ($('f')) { $('f').onsubmit = e => { e.preventDefault(); check($('inp').value); }; $('inp').oninput = e => { st.val = e.target.value.replace(/["<>&]/g, ''); };
+    if (focus && matchMedia('(pointer:fine)').matches) { $('inp').focus({preventScroll:true}); $('inp').select(); } }
+  if ($('nx')) $('nx').onclick = next;
+  if ($('again')) $('again').onclick = () => show(cur, newSeed());
+  if ($('hint')) $('hint').onclick = () => { st.hints++; draw(true); };
+  if ($('sol')) $('sol').onclick = () => endPart('miss');
+  if (focus && st.done && $('nx')) $('nx').focus({preventScroll:true});
+}
+function pick(src) {
+  if (st.done) return; st.tries++;
+  if (src === 0) { score(st.tries === 1 && !st.hints ? 'good' : 'ok'); finish(); }
+  else { st.wrong.push(src); if (st.tries >= 2) { score('miss'); finish(); } else st.hints = 1; }
+  draw(true);
+}
+function parse(s) {
+  s = s.replace(/[−–]/g, '-').replace(/,/g, '').replace(/\s+/g, '');
+  const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:[x×*]10\^?\(?([+-]?\d+)\)?)?(?:\/(\d+\.?\d*))?/i.exec(s);
+  return m ? parseFloat(m[1]) * (m[2] ? 10 ** +m[2] : 1) / (m[3] ? +m[3] : 1) : NaN;
+}
+const near = (x, v, t = .03) => Math.abs(x - v) <= Math.max(Math.abs(v)*t, v ? 1e-9 : .005);
+function why(x, p) {
+  const v = p.v, tr = p.traps.find(t => near(x, t[0], .015)); if (tr) return 'Not quite. ' + tr[1];
+  if (v && near(x, -v)) return 'Right size, wrong sign. Check the direction.';
+  if (x && v) { const e = Math.log10(Math.abs(x/v)), k = Math.round(e); if (k && Math.abs(e-k) < .012) return 'The digits are right but the decimal point is off. Check your unit conversions.';
+    if (near(x, v, .08)) return "Very close. Keep more digits in the middle steps and check which value of g you picked."; }
+  return 'Not quite. Check your setup and try again.';
+}
+function check(raw) {
+  const p = st.o.parts[st.part], x = parse(raw);
+  if (!isFinite(x)) { st.fb = 'Type a number, like 4.2 or 3.5e4.'; return draw(true); }
+  if (near(x, p.v)) return endPart(st.tries === 0 && !st.hints ? 'good' : 'ok');
+  st.tries++;
+  if (st.tries >= 3) return endPart('miss');
+  st.fb = why(x, p); if (st.tries === 2 && !st.hints) st.hints = 1; draw(true);
+}
+function endPart(kind) { score(kind); st.log[st.part] = {kind}; st.part++; st.tries = 0; st.hints = 0; st.fb = null; st.val = '';
+  if (st.part >= st.o.parts.length) finish(); else { save(); stats(); } draw(true); }
+
+function stats() {
+  const pct = S.tot ? Math.round(S.ok/S.tot*100) : 0;
+  $('sc').textContent = S.ok; $('st').textContent = S.tot; $('ss').textContent = S.streak; $('sb').textContent = S.best; $('acc').textContent = pct + '%';
+  $('ring').style.strokeDashoffset = 201*(1 - pct/100);
+  $('ring').style.stroke = !S.tot || pct >= 60 ? (pct >= 85 ? 'var(--good)' : 'var(--blue)') : 'var(--force)';
+  $('tape').innerHTML = Array.from({length:12}, (_, i) => `<span class="${S.tape[i] || ''}"></span>`).join('');
+  $('mast').textContent = `${BANK.filter(b => S.m[b.id]).length} of ${BANK.length} mastered on a first try`;
+  [...$('topics').children].forEach((e, i) => { const all = BANK.filter(b => b.t === i), d = all.filter(b => S.m[b.id]).length; e.querySelector('small').textContent = d + '/' + all.length; e.querySelector('b').style.width = d/all.length*100 + '%'; });
+}
+function nav() {
+  press($('mode'), b => b.dataset.v === S.mode); press($('grav'), b => +b.dataset.v === S.g); press($('topics'), b => +b.dataset.v === S.t);
+  const rs = [...new Set(BANK.filter(b => b.t === S.t).map(b => b.r))].sort();
+  $('rows').innerHTML = [0, ...rs].map(r => `<button data-v="${r}" aria-pressed="${r === S.row}">${r ? r : 'All rows'}</button>`).join('');
+  $('eqs').innerHTML = EQS[S.t].map(e => `<li>${tx(e[0])}<small>${e[1]}</small></li>`).join('');
+}
+function go() { queue = []; nav(); next(); }
+const on = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset.v); });
+$('topics').innerHTML = TOPICS.map((t, i) => `<button data-v="${i}"><span>${t}<small></small></span><i><b></b></i></button>`).join('');
+on('topics', v => { S.t = +v; S.row = 0; go(); });
+on('rows', v => { S.row = +v; go(); });
+on('mode', v => { S.mode = v; go(); });
+on('grav', v => { S.g = g = +v; nav(); if (cur.k === 'p' && !st.done) show(cur, st.seed); else save(); });
+let arm = 0;
+$('reset').onclick = e => { if (!arm) { arm = 1; e.target.textContent = 'Tap again to erase everything'; setTimeout(() => { arm = 0; e.target.textContent = 'Reset my progress'; }, 4000); return; }
+  Object.assign(S, {ok:0,tot:0,streak:0,best:0,tape:[],m:{}}); save(); stats(); };
+document.addEventListener('keydown', e => { if (e.target.matches('input') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const i = '1234'.indexOf(e.key); if (e.key && i >= 0 && cur.k === 'c' && !st.done && !st.wrong.includes(st.order[i])) pick(st.order[i]); });
+function fromHash() { const m = /^#row-(\d{3})$/.exec(location.hash), r = m && +m[1], b = BANK.find(b => b.r === r); if (b) { S.t = b.t; S.row = r; } return !!b; }
+addEventListener('hashchange', () => { if (fromHash()) go(); });
+const linked = fromHash(); nav(); stats(); fill();
+{ const b = !linked && S.cur && BANK.find(b => b.id === S.cur[0]); b && pool().includes(b) ? show(b, S.cur[1]) : next(); }
+</script>
+</body>
+</html>
